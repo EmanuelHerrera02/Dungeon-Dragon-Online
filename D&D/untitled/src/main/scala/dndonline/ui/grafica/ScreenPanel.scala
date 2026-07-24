@@ -8,7 +8,8 @@ final class ScreenPanel(
     background: BufferedImage,
     title: String,
     subtitle: String,
-    actions: Seq[ScreenAction]
+    actions: Seq[ScreenAction],
+    screenLayout: ScreenLayout
 ) extends JPanel(new GridBagLayout):
 
   setOpaque(false)
@@ -18,15 +19,18 @@ final class ScreenPanel(
 
   private val titleLabel = new JLabel(title)
   titleLabel.setForeground(Color.WHITE)
-  titleLabel.setFont(titleLabel.getFont.deriveFont(Font.BOLD, 44f))
+  titleLabel.setFont(titleLabel.getFont.deriveFont(Font.BOLD, screenLayout.titleSize))
+  titleLabel.setHorizontalAlignment(if screenLayout.centeredContent then SwingConstants.CENTER else SwingConstants.LEFT)
 
   private val subtitleLabel = new JLabel(subtitle)
   subtitleLabel.setForeground(new Color(235, 235, 235))
-  subtitleLabel.setFont(subtitleLabel.getFont.deriveFont(Font.PLAIN, 18f))
+  subtitleLabel.setFont(subtitleLabel.getFont.deriveFont(Font.PLAIN, screenLayout.subtitleSize))
+  subtitleLabel.setHorizontalAlignment(if screenLayout.centeredContent then SwingConstants.CENTER else SwingConstants.LEFT)
 
   private val textPanel = new JPanel()
   textPanel.setOpaque(false)
   textPanel.setLayout(new BoxLayout(textPanel, BoxLayout.Y_AXIS))
+  textPanel.setAlignmentX(if screenLayout.centeredContent then Component.CENTER_ALIGNMENT else Component.LEFT_ALIGNMENT)
   textPanel.add(titleLabel)
   textPanel.add(Box.createVerticalStrut(8))
   textPanel.add(subtitleLabel)
@@ -37,6 +41,7 @@ final class ScreenPanel(
   private val buttonColumn = new JPanel()
   buttonColumn.setOpaque(false)
   buttonColumn.setLayout(new BoxLayout(buttonColumn, BoxLayout.Y_AXIS))
+  buttonColumn.setAlignmentX(if screenLayout.centeredContent then Component.CENTER_ALIGNMENT else Component.LEFT_ALIGNMENT)
   actions.zipWithIndex.foreach { (action, index) =>
     if index > 0 then buttonColumn.add(Box.createVerticalStrut(12))
     val button = createButton(action.text)
@@ -55,8 +60,8 @@ final class ScreenPanel(
   constraints.gridy = 0
   constraints.weightx = 1.0
   constraints.weighty = 1.0
-  constraints.anchor = GridBagConstraints.SOUTHWEST
-  constraints.insets = new Insets(0, 72, 72, 72)
+  constraints.anchor = screenLayout.anchor
+  constraints.insets = screenLayout.insets
 
   content.add(centerPanel, constraints)
   add(content)
@@ -64,36 +69,9 @@ final class ScreenPanel(
   override protected def paintComponent(g: Graphics): Unit =
     super.paintComponent(g)
     val g2 = g.asInstanceOf[Graphics2D]
-    g2.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR)
-    drawBackground(g2)
+    BackgroundRenderer.draw(g2, background, getWidth, getHeight)
     g2.setColor(new Color(0, 0, 0, 120))
     g2.fillRect(0, 0, getWidth, getHeight)
 
-  private def drawBackground(g2: Graphics2D): Unit =
-    val panelWidth = math.max(getWidth, 1)
-    val panelHeight = math.max(getHeight, 1)
-    val imageWidth = background.getWidth
-    val imageHeight = background.getHeight
-    val scale = math.min(
-      panelWidth.toDouble / imageWidth.toDouble,
-      panelHeight.toDouble / imageHeight.toDouble
-    )
-    val drawWidth = math.round(imageWidth * scale).toInt
-    val drawHeight = math.round(imageHeight * scale).toInt
-    val x = (panelWidth - drawWidth) / 2
-    val y = (panelHeight - drawHeight) / 2
-    g2.setColor(Color.BLACK)
-    g2.fillRect(0, 0, panelWidth, panelHeight)
-    g2.drawImage(background, x, y, drawWidth, drawHeight, null)
-
   private def createButton(text: String): JButton =
-    val button = new JButton(text)
-    button.setAlignmentX(Component.LEFT_ALIGNMENT)
-    button.setFocusPainted(false)
-    button.setBorder(BorderFactory.createEmptyBorder(12, 22, 12, 22))
-    button.setBackground(new Color(32, 32, 32, 220))
-    button.setForeground(Color.WHITE)
-    button.setFont(button.getFont.deriveFont(Font.BOLD, 16f))
-    button.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR))
-    button.setMaximumSize(new Dimension(240, 48))
-    button
+    ButtonStyler.create(text, screenLayout.centeredContent, screenLayout.buttonWidth)

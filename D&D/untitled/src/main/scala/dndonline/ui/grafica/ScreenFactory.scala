@@ -1,53 +1,38 @@
 package dndonline.ui.grafica
 
-import javax.swing.{JFrame, JOptionPane, JPanel}
+import javax.swing.JPanel
 
-trait ScreenFactory:
-  def createStartScreen(frame: JFrame, onEnter: () => Unit): ScreenView
-  def createMenuScreen(frame: JFrame): ScreenView
+trait StartScreenFactory:
+  def createStartScreen(onEnter: () => Unit): ScreenView
+
+trait MenuScreenFactory:
+  def createMenuScreen(onNewGame: () => Unit, onLoadGame: () => Unit, onExit: () => Unit): ScreenView
+
+trait ScreenFactory extends StartScreenFactory, MenuScreenFactory
 
 object ScreenFactory:
   def default: ScreenFactory = DefaultScreenFactory
 
 private object DefaultScreenFactory extends ScreenFactory:
-  override def createStartScreen(frame: JFrame, onEnter: () => Unit): ScreenView =
-    val panel = new ScreenPanel(
-      background = Assets.load("Pantalla Principal.png"),
-      title = "D&D Online",
-      subtitle = "Aventura, exploración y combate",
-      actions = Seq(
-        ScreenAction("Entrar", () => onEnter()),
-        ScreenAction("Salir", () => frame.dispose())
-      )
+  override def createStartScreen(onEnter: () => Unit): ScreenView =
+    val panel = new StartScreenPanel(
+      background = Assets.screenBackground(Assets.ScreenBackground.Start),
+      onEnter = () => onEnter(),
+      screenLayout = ScreenLayout.Start
     )
     ScreenView(panel)
 
-  override def createMenuScreen(frame: JFrame): ScreenView =
+  override def createMenuScreen(onNewGame: () => Unit, onLoadGame: () => Unit, onExit: () => Unit): ScreenView =
     val panel = new ScreenPanel(
-      background = Assets.load("Menu Principal.png"),
+      background = Assets.screenBackground(Assets.ScreenBackground.Menu),
       title = "Menú principal",
       subtitle = "Selecciona una opción para continuar",
       actions = Seq(
-        ScreenAction(
-          "Nueva partida",
-          () => JOptionPane.showMessageDialog(
-            frame,
-            "La lógica de partida se añadirá después de esta base de navegación.",
-            "Nueva partida",
-            JOptionPane.INFORMATION_MESSAGE
-          )
-        ),
-        ScreenAction(
-          "Cargar partida",
-          () => JOptionPane.showMessageDialog(
-            frame,
-            "La carga de partidas se añadirá en una iteración posterior.",
-            "Cargar partida",
-            JOptionPane.INFORMATION_MESSAGE
-          )
-        ),
-        ScreenAction("Salir", () => frame.dispose())
-      )
+        ScreenAction("Nueva partida", () => onNewGame()),
+        ScreenAction("Cargar partida", () => onLoadGame()),
+        ScreenAction("Salir", () => onExit())
+      ),
+      screenLayout = ScreenLayout.Menu
     )
     ScreenView(panel)
 

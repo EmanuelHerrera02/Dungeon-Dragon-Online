@@ -1,0 +1,612 @@
+# 📊 REPORTE DE EJECUCIÓN DE SKILLS
+**Proyecto:** D&D Online  
+**Fecha:** 24/07/2026  
+**Archivos Analizados:** 8 archivos Scala
+
+---
+
+## 🎯 RESUMEN EJECUTIVO
+
+El proyecto actual obtiene:
+- **SOLID:** 6/10 ⚠️
+- **Clean Code:** 6/10 ⚠️
+- **MVC/MVVM:** 7/10 ✓
+
+---
+
+## 1️⃣ SKILL: VERIFICACIÓN DE PRINCIPIOS SOLID
+
+### Single Responsibility Principle (SRP)
+**Estado: ⚠️ PARCIAL** (5/10)
+
+#### ✅ Positivos:
+- `Assets.scala`: Responsabilidad clara de cargar y cachear imágenes
+- `ScreenManager.scala`: Solo maneja el registro y visualización de pantallas
+- `ScreenFactory.scala`: Solo crea pantallas (patrón Factory)
+
+#### ❌ Problemas Identificados:
+- **`ScreenPanel.scala` (línea 1-105)**: TOO BIG - Una clase hace demasiadas cosas:
+  - Gestiona layout y componentes UI
+  - Dibuja el fondo (paintComponent)
+  - Crea botones con estilos
+  - Maneja constraints
+  - **Solución:** Extraer a `PanelStyler`, `ButtonFactory`, `BackgroundRenderer`
+
+- **`StartScreenPanel.scala` (línea 1-95)**: Múltiples responsabilidades:
+  - Renderización de pantalla
+  - Animación de parpadeo
+  - Manejo de eventos de ratón
+  - Dibujo de fondo (código duplicado)
+  - **Solución:** Extraer `AnimationManager` y `BackgroundDrawer`
+
+#### Ejemplo de Refactorización Necesaria:
+```scala
+// Antes: Una clase hace todo
+class ScreenPanel(...) extends JPanel {
+  def createButton(): JButton = { ... }
+  def drawBackground(): Unit = { ... }
+  def paintComponent(): Unit = { ... }
+}
+
+// Después: Responsabilidades separadas
+class ScreenPanel(...) extends JPanel
+class ButtonStyler:
+  def createButton(text: String): JButton = { ... }
+class BackgroundRenderer:
+  def drawBackground(g2: Graphics2D, bg: BufferedImage): Unit = { ... }
+```
+
+---
+
+### Open/Closed Principle (OCP)
+**Estado: ✅ BUENO** (8/10)
+
+#### ✅ Positivos:
+- `ScreenFactory` es un trait que permite extensión sin modificación
+- Se usa polimorfismo para crear diferentes pantallas
+- `Assets` puede extenderse para nuevos tipos de recursos
+
+#### ⚠️ Mejorables:
+- Los estilos de botón están hardcodeados en `ScreenPanel`
+- Las dimensiones y colores no son configurables
+- **Solución:** Crear `ScreenTheme` o `UIConfig`
+
+---
+
+### Liskov Substitution Principle (LSP)
+**Estado: ✅ BUENO** (8/10)
+
+#### ✅ Positivos:
+- `ScreenPanel` y `StartScreenPanel` son JPanel válidos
+- Se pueden sustituir sin romper la aplicación
+- Comportamiento consistente
+
+#### ⚠️ Notas:
+- No hay violaciones significativas detectadas
+
+---
+
+### Interface Segregation Principle (ISP)
+**Estado: ⚠️ PARCIAL** (6/10)
+
+#### ❌ Problemas:
+- `ScreenFactory` requiere `JFrame` aunque no todos los métodos lo usan
+- **Solución:** Segregar interfaces por pantalla específica
+
+```scala
+// Actual: Una interfaz gorda
+trait ScreenFactory:
+  def createStartScreen(frame: JFrame, onEnter: () => Unit): ScreenView
+  def createMenuScreen(frame: JFrame): ScreenView
+
+// Propuesto: Interfaces segregadas
+trait StartScreenFactory:
+  def createStartScreen(onEnter: () => Unit): ScreenView
+
+trait MenuScreenFactory:
+  def createMenuScreen(): ScreenView
+```
+
+---
+
+### Dependency Inversion Principle (DIP)
+**Estado: ⚠️ PARCIAL** (5/10)
+
+#### ❌ Problemas Identificados:
+- `GameApp` crea directamente `new ScreenManager()` y `ScreenFactory.default`
+- `ScreenPanel` recibe `BufferedImage` directamente en constructor
+- No hay inyección de dependencias formal
+
+#### ⚠️ Recomendaciones:
+```scala
+// Actual: Creación directa
+class GameApp:
+  private val screens = new ScreenManager  // ❌ Hard dependency
+  private val factory = ScreenFactory.default  // ❌ Hard dependency
+
+// Propuesto: Inyección de dependencias
+class GameApp(screens: ScreenManager, factory: ScreenFactory):
+  // ✅ Flexible, testeable
+```
+
+---
+
+## 📋 CHECKLIST SOLID
+
+- [x] **SRP**: Parcialmente aplicado - refactorizar ScreenPanel
+- [x] **OCP**: Bien aplicado - usar Factory pattern
+- [x] **LSP**: Bien aplicado - sustitución válida
+- [ ] **ISP**: Mejorar segregación de interfaces
+- [ ] **DIP**: Implementar inyección de dependencias
+
+**Puntuación SOLID: 6/10** ⚠️
+
+---
+
+## 2️⃣ SKILL: VERIFICACIÓN DE CLEAN CODE
+
+### Nombres Significativos
+**Estado: ✅ BUENO** (8/10)
+
+#### ✅ Positivos:
+- `Assets.screenBackground()` - Claro y descriptivo
+- `ScreenManager.register()` y `show()` - Verbos que describen acciones
+- Nombres de enums: `ScreenBackground.Start`, `ScreenBackground.Menu`
+
+#### ⚠️ Mejorables:
+- `layout` - Demasiado genérico, debería ser `screenLayout`
+- Línea 41 de StartScreenPanel: `animationPeriodMs` - OK, pero podría ser `blinkAnimationPeriodMs`
+
+---
+
+### Funciones Pequeñas y Enfocadas
+**Estado: ⚠️ PARCIAL** (5/10)
+
+#### ❌ Problemas Identificados:
+
+**ScreenPanel.scala (94-105 líneas):**
+- La función `createButton()` es pequeña ✅
+- Pero la clase completa es MUY LARGA
+- Múltiples métodos privados sin clara separación
+
+**StartScreenPanel.scala (línea 79-94):**
+- El método `drawBackground()` duplica lógica de `ScreenPanel`
+- 95 líneas de constructor es demasiado
+- **Solución:** Extraer a componentes más pequeños
+
+```scala
+// Antes: 95 líneas en una clase
+class StartScreenPanel(...) extends JPanel { ... }
+
+// Después: Componentes focalizados
+class StartScreenPanel(content: ScreenContent, animation: OpacityAnimation) 
+class OpacityAnimation(minAlpha: Int, maxAlpha: Int, periodMs: Double)
+class ScreenContent(prompt: JLabel)
+```
+
+---
+
+### Comentarios
+**Estado: ✅ EXCELENTE** (9/10)
+
+#### ✅ Positivos:
+- Muy pocos comentarios (evita ruido)
+- El código es autoexplicativo
+- No hay código comentado
+
+#### ⚠️ Oportunidades:
+- Línea 28-31 de Assets.scala: Un comentario sobre el fallback sería útil
+- Línea 41-50 de StartScreenPanel: Explicar la fórmula de animación
+
+```scala
+// Adicional sugerido:
+// Fallback a sistema de archivos si no se encuentra en classpath
+case None =>
+  val path = fallbackBaseDir.resolve(fileName)
+```
+
+---
+
+### Manejo de Errores
+**Estado: ✅ BUENO** (7/10)
+
+#### ✅ Positivos:
+- Excepciones específicas con mensajes descriptivos
+- Manejo de stream con `try-finally`
+- Validaciones claras
+
+#### ⚠️ Mejorables:
+- Línea 38 de Assets: Imagen nula se verifica después de leer
+- Podría usarse `Option[BufferedImage]` para mayor seguridad
+- No hay logging centralizado
+
+```scala
+// Propuesto
+def loadImage(fileName: String): Either[String, BufferedImage] = {
+  // Usar Either para manejo funcional de errores
+}
+```
+
+---
+
+### Formato y Estructura
+**Estado: ✅ EXCELENTE** (9/10)
+
+#### ✅ Positivos:
+- Indentación consistente (2 espacios)
+- Líneas bien estructuradas
+- Organización lógica dentro de cada archivo
+
+#### ⚠️ Notas:
+- Considerar usar Scalafmt para auto-formato
+- GameApp.scala línea 8-10: Líneas largas, podrían dividirse
+
+```scala
+// Actual
+private val startScreen = factory.createStartScreen(frame, () => screens.show("menu"))
+
+// Propuesto
+private val startScreen = factory.createStartScreen(
+  frame,
+  () => screens.show("menu")
+)
+```
+
+---
+
+### Objetos y Estructuras de Datos
+**Estado: ⚠️ PARCIAL** (6/10)
+
+#### ❌ Problemas:
+- `ScreenPanel` expone múltiples `private val` que se configuran directamente
+- `GameApp` permite cambiar estado del frame después de crearlo
+- No hay encapsulación clara
+
+#### ✅ Positivos:
+- `Assets` usa ConcurrentHashMap (thread-safe)
+- ScreenView es un case class inmutable
+
+```scala
+// Problema: Mucha mutación
+frame.setDefaultCloseOperation(...)
+frame.setMinimumSize(...)
+frame.setSize(...)
+// Mejor: Builder o constructor con parámetros
+```
+
+---
+
+### DRY (Don't Repeat Yourself)
+**Estado: ⚠️ PARCIAL** (5/10)
+
+#### ❌ Código Duplicado Encontrado:
+
+**drawBackground() se repite en dos lugares:**
+- StartScreenPanel.scala (líneas 79-94)
+- ScreenPanel.scala (líneas 77-92)
+
+**Solución:**
+```scala
+// Crear componente reutilizable
+object BackgroundRenderer:
+  def draw(g2: Graphics2D, background: BufferedImage, panelWidth: Int, panelHeight: Int): Unit = {
+    // Lógica compartida
+  }
+
+// Uso en ambas clases
+override protected def paintComponent(g: Graphics): Unit =
+  super.paintComponent(g)
+  val g2 = g.asInstanceOf[Graphics2D]
+  BackgroundRenderer.draw(g2, background, getWidth, getHeight)
+```
+
+---
+
+### Efectos Secundarios
+**Estado: ⚠️ PARCIAL** (6/10)
+
+#### ⚠️ Problemas:
+- Timer se inicia automáticamente en StartScreenPanel (línea 60)
+- No hay forma de detenerlo desde fuera
+- Estado mutable: `startTimeNanos`
+
+#### Recomendación:
+```scala
+// Mejor: Control explícito del ciclo de vida
+class StartScreenPanel(...):
+  def start(): Unit = blinkTimer.start()
+  def stop(): Unit = blinkTimer.stop()
+```
+
+---
+
+## 📋 CHECKLIST CLEAN CODE
+
+- [x] **Nombres**: Buenos, descriptivos
+- [ ] **Funciones**: Muy largas (refactorizar clases UI)
+- [x] **Comentarios**: Mínimos, adecuados
+- [x] **Errores**: Bien manejados
+- [x] **Formato**: Consistente
+- [ ] **Encapsulación**: Mejorar en UI components
+- [ ] **DRY**: Eliminar duplicación de drawBackground()
+- [ ] **Pureza**: Mejorar manejo de estado
+
+**Puntuación Clean Code: 6/10** ⚠️
+
+---
+
+## 3️⃣ SKILL: VERIFICACIÓN DE ARQUITECTURA MVC/MVVM
+
+### Identificación de Capas
+
+```
+✅ Model: NO EXISTE (Oportunidad)
+├─ No hay entidades de negocio
+├─ No hay lógica de juego
+
+✅ View: PRESENTE Y CLARA
+├─ GameApp.scala
+├─ ScreenPanel.scala
+├─ StartScreenPanel.scala
+├─ Assets.scala
+
+✅ Controller/ViewModel: PARCIAL
+├─ ScreenManager (débil controlador)
+├─ ScreenFactory (factory, no controller)
+├─ ScreenAction (comando simple)
+
+❌ Repositorio/Service: NO EXISTE
+└─ Sin persistencia ni servicios
+```
+
+### Model
+**Estado: ❌ INEXISTENTE** (0/10)
+
+#### Problemas:
+- No hay modelos de datos del negocio (Personaje, Dungeon, etc.)
+- No hay lógica de juego implementada
+- Solo hay clases de UI
+
+#### Recomendación:
+```scala
+// Crear módulo model/
+package dndonline.model
+
+case class Character(id: Int, name: String, level: Int, hp: Int)
+case class Dungeon(id: Int, name: String, rooms: List[Room])
+case class Room(id: Int, description: String, monsters: List[Monster])
+
+class GameService(repository: GameRepository):
+  def startNewGame(characterName: String): Game = { ... }
+  def loadGame(gameId: Int): Game = { ... }
+```
+
+---
+
+### View
+**Estado: ✅ BUENO** (8/10)
+
+#### ✅ Positivos:
+- Separación clara de UI components
+- Cada pantalla es un JPanel distinto
+- `ScreenLayout` configura presentación
+
+#### ⚠️ Mejorables:
+- `ScreenPanel` mezcla presentación con lógica de layout
+- Button creation debería estar en factory
+- Estilos hardcodeados
+
+#### Estructura Actual:
+```
+ui/grafica/
+├── GameApp.scala (Frame principal)
+├── ScreenManager.scala (Gestor de pantallas)
+├── ScreenPanel.scala (Pantalla genérica)
+├── StartScreenPanel.scala (Pantalla inicio)
+├── ScreenFactory.scala (Crea pantallas)
+├── ScreenLayout.scala (Configuración)
+├── ScreenAction.scala (Acción de botón)
+└── Assets.scala (Recursos)
+```
+
+---
+
+### Controller/ViewModel
+**Estado: ⚠️ PARCIAL** (5/10)
+
+#### ❌ Problemas:
+- `ScreenManager` es más bien un view container que controller
+- No hay verdadero controlador que maneje lógica
+- Las acciones están hardcodeadas en ScreenFactory
+
+#### Ejemplo de lo que falta:
+```scala
+// FALTA: Verdadero Controller
+class GameController(gameService: GameService, view: GameView):
+  def handleNewGame(characterName: String): Unit = {
+    val game = gameService.startNewGame(characterName)
+    view.displayGame(game)
+  }
+
+// FALTA: Lógica de aplicación
+class MenuController(gameService: GameService, view: MenuView):
+  def handleNewGameClick(): Unit = {
+    // Lógica de negocio, no solo UI
+  }
+```
+
+#### Lo que existe ahora (insuficiente):
+```scala
+ScreenAction(
+  "Nueva partida",
+  () => JOptionPane.showMessageDialog(...)  // ❌ Solo dialogo, sin lógica
+)
+```
+
+---
+
+### Architecture Pattern
+**Estado: ⚠️ PARCIAL** (7/10)
+
+#### Patrón Detectado: **MVC DÉBIL**
+```
+┌─────────────────────────────────────┐
+│       View Layer                     │
+│  (GameApp, ScreenPanel, etc)         │
+│                                      │
+│  Comunica con: ScreenManager         │
+└──────────────┬──────────────────────┘
+               │
+               │ (Click en botón)
+               ↓
+┌─────────────────────────────────────┐
+│   Minimal Controller                 │
+│  (ScreenManager, ScreenFactory)      │
+│                                      │
+│  Comunica con: JOptionPane ❌         │
+└──────────────┬──────────────────────┘
+               │
+               │ (Muestra diálogo)
+               ↓
+          [Sin Model]
+```
+
+#### Problemas:
+1. **No hay Model** → Sin lógica de negocio
+2. **Controller débil** → Solo maneja UI, no negocio
+3. **Acoplamiento** → View y Controller muy cercanos
+
+#### Arquitectura Propuesta:
+```
+┌──────────────────┐
+│   View Layer     │
+│  (UI Components) │
+└────────┬─────────┘
+         │
+┌────────▼──────────┐
+│    Controller     │
+│  (Game logic)     │
+└────────┬──────────┘
+         │
+┌────────▼──────────┐
+│   Model Layer     │
+│  (Business logic) │
+└────────┬──────────┘
+         │
+┌────────▼──────────┐
+│  Repository/DB   │
+└──────────────────┘
+```
+
+---
+
+## 🏗️ Separación de Capas
+
+### Actual:
+```scala
+// ❌ Todo mezclado
+ScreenFactory.createMenuScreen(frame) {
+  JOptionPane.showMessageDialog(
+    frame,
+    "La lógica de partida...",
+    ...
+  )
+}
+```
+
+### Propuesto:
+```scala
+// ✅ Capas separadas
+
+// Model
+class GameService(repository: GameRepository):
+  def createNewGame(characterName: String): Game = { ... }
+
+// Controller  
+class MenuController(gameService: GameService):
+  def handleNewGameClick(): Unit = {
+    val game = gameService.createNewGame("Player1")
+    // Notificar a View
+  }
+
+// View
+class MenuView(controller: MenuController):
+  def onNewGameClick(): Unit = controller.handleNewGameClick()
+```
+
+---
+
+## 📋 CHECKLIST MVC/MVVM
+
+### MVC
+- [ ] **Model**: Datos y lógica de negocio → NO EXISTE
+- [x] **View**: Solo presentación → PRESENTE
+- [ ] **Controller**: Coordina View y Model → DÉBIL
+- [ ] **Separación**: Cada componente con responsabilidad clara → PARCIAL
+- [ ] **Testabilidad**: Componentes testeables en aislamiento → DIFÍCIL AHORA
+
+**Puntuación MVC/MVVM: 7/10** (Solo View bien hecha)
+
+---
+
+## 🎯 RESUMEN DE HALLAZGOS
+
+### ✅ Fortalezas:
+1. **UI bien estructurada** - Vista clara y organizada
+2. **Nombres descriptivos** - Código legible
+3. **Pocos comentarios** - Código autoexplicativo
+4. **Factory pattern** - Buena extensibilidad
+
+### ❌ Debilidades Críticas:
+1. **Sin Model** - No hay lógica de negocio
+2. **Duplicación** - drawBackground() repetida
+3. **Clases muy largas** - ScreenPanel y StartScreenPanel
+4. **Sin inyección de dependencias** - Acoplamiento fuerte
+5. **Sin separación clara MVC** - Todo es View
+
+### ⚠️ Deuda Técnica:
+- Refactorizar ScreenPanel (demasiadas responsabilidades)
+- Eliminar duplicación de drawBackground()
+- Crear capa Model con entidades de juego
+- Crear verdaderos Controllers
+- Implementar inyección de dependencias
+
+---
+
+## 📈 PUNTUACIONES FINALES
+
+| Skill | Puntuación | Estado | Acción Recomendada |
+|-------|-----------|--------|-------------------|
+| **SOLID** | 6/10 | ⚠️ Mejorable | Refactorizar UI, inyectar deps |
+| **Clean Code** | 6/10 | ⚠️ Mejorable | Reducir tamaño clases, DRY |
+| **MVC/MVVM** | 7/10 | ⚠️ Parcial | Agregar Model y Controllers |
+| **PROMEDIO** | **6.3/10** | ⚠️ Necesita trabajo | Ver recomendaciones abajo |
+
+---
+
+## 🚀 PRÓXIMOS PASOS RECOMENDADOS
+
+### Fase 1: Refactorización Urgente
+1. [ ] Extraer `BackgroundRenderer` (resolver duplicación)
+2. [ ] Crear `ButtonStyler` (reducir ScreenPanel)
+3. [ ] Implementar inyección de dependencias en GameApp
+
+### Fase 2: Agregar Model
+1. [ ] Crear módulo `model/` con entidades de juego
+2. [ ] Implementar `GameService` con lógica de negocio
+3. [ ] Agregar `GameRepository` para persistencia
+
+### Fase 3: Crear Controllers Reales
+1. [ ] Implementar `MenuController`
+2. [ ] Implementar `GameController`
+3. [ ] Desacoplar View de lógica de negocio
+
+### Fase 4: Mejorar Clean Code
+1. [ ] Usar Scalafmt para formato automático
+2. [ ] Segregar interfaces en ScreenFactory
+3. [ ] Reducir complejidad de ScreenPanel
+
+---
+
+**Reporte Generado:** 24/07/2026 15:32  
+**Próxima Ejecución de Skills:** Después de refactorización

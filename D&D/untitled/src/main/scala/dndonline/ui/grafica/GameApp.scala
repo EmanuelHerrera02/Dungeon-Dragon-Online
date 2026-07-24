@@ -3,27 +3,31 @@ package dndonline.ui.grafica
 import java.awt.Dimension
 import javax.swing.{JFrame, WindowConstants}
 
-final class GameApp:
+final class GameApp(
+    screens: ScreenManager,
+    factory: ScreenFactory
+):
   private val frame = new JFrame("D&D Online")
-  private val screens = new ScreenRegistry(frame, ScreenFactory.default)
+  private val controller: AppController = DefaultAppController(frame, screens)
+  private val startScreen = factory.createStartScreen(() => controller.start())
+  private val menuScreen = factory.createMenuScreen(
+    () => controller.newGame(),
+    () => controller.loadGame(),
+    () => controller.exit()
+  )
 
   def show(): Unit =
-    screens.install()
-    frame.setVisible(true)
-
-final class ScreenRegistry(frame: JFrame, factory: ScreenFactory):
-  private val startScreen = factory.createStartScreen(frame, showMenu)
-  private val menuScreen = factory.createMenuScreen(frame)
-
-  def install(): Unit =
-    frame.setContentPane(startScreen.root)
     frame.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE)
     frame.setMinimumSize(new Dimension(1280, 720))
     frame.setSize(1280, 720)
     frame.setLocationRelativeTo(null)
     frame.setResizable(true)
+    screens.register("start", startScreen)
+    screens.register("menu", menuScreen)
+    frame.setContentPane(screens.root)
+    screens.show("start")
+    frame.setVisible(true)
 
-  private def showMenu(): Unit =
-    frame.setContentPane(menuScreen.root)
-    frame.revalidate()
-    frame.repaint()
+object GameApp:
+  def apply(): GameApp =
+    new GameApp(new ScreenManager, ScreenFactory.default)
