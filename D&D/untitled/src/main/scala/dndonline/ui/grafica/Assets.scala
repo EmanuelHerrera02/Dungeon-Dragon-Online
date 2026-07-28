@@ -11,16 +11,20 @@ object Assets:
     case Menu extends ScreenBackground("Menu Principal.png")
 
   private val cache = new ConcurrentHashMap[String, BufferedImage]()
-  private val fallbackBaseDir: Path = Paths.get("gráficos", "Pantallas")
+  private val screensBaseDir: Path = Paths.get("gráficos", "Pantallas")
+  private val fondosBaseDir: Path = Paths.get("gráficos", "Fondos")
 
   def screenBackground(background: ScreenBackground): BufferedImage =
-    image(background.fileName)
+    image(screensBaseDir, background.fileName)
 
-  def image(fileName: String): BufferedImage =
-    cache.computeIfAbsent(fileName, loadImage)
+  def woodBackground(): BufferedImage =
+    image(fondosBaseDir, "Fondo Madera.png")
 
-  private def loadImage(fileName: String): BufferedImage =
-    val resourcePath = s"/gráficos/Pantallas/$fileName"
+  def image(baseDir: Path, fileName: String): BufferedImage =
+    cache.computeIfAbsent(s"${baseDir.toString}/$fileName", _ => loadImage(baseDir, fileName))
+
+  private def loadImage(baseDir: Path, fileName: String): BufferedImage =
+    val resourcePath = s"/${baseDir.toString.replace('\\', '/')}/$fileName"
     Option(getClass.getResourceAsStream(resourcePath)) match
       case Some(stream) =>
         try
@@ -30,7 +34,7 @@ object Assets:
           image
         finally stream.close()
       case None =>
-        val path = fallbackBaseDir.resolve(fileName)
+        val path = baseDir.resolve(fileName)
         if !Files.exists(path) then
           throw new IllegalStateException(s"No se encontró el recurso: ${path.toAbsolutePath}")
         val image = ImageIO.read(path.toFile)

@@ -69,7 +69,8 @@ final class ScreenPanel(
   override protected def paintComponent(g: Graphics): Unit =
     super.paintComponent(g)
     val g2 = g.asInstanceOf[Graphics2D]
-    BackgroundRenderer.draw(g2, background, getWidth, getHeight)
+    BackgroundRenderer.fill(g2, Assets.woodBackground(), getWidth, getHeight)
+    BackgroundRenderer.drawCentered(g2, background, getWidth, getHeight)
     g2.setColor(new Color(0, 0, 0, 120))
     g2.fillRect(0, 0, getWidth, getHeight)
 
