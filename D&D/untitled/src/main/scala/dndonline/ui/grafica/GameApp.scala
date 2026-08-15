@@ -15,6 +15,7 @@ final class GameApp(
     () => controller.loadGame(),
     () => controller.exit()
   )
+  private val gameScreen = factory.createGameScreen()
 
   def show(): Unit =
     frame.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE)
@@ -24,6 +25,7 @@ final class GameApp(
     frame.setResizable(true)
     screens.register("start", startScreen)
     screens.register("menu", menuScreen)
+    screens.register("game", gameScreen)
     frame.setContentPane(screens.root)
     screens.show("start")
     frame.setVisible(true)
