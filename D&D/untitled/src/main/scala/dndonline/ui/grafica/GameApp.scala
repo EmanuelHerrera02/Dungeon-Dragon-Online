@@ -15,7 +15,10 @@ final class GameApp(
     () => controller.loadGame(),
     () => controller.exit()
   )
-  private val gameScreen = factory.createGameScreen()
+  private val gameScreen = factory.createGameScreen(
+    () => controller.start(),
+    () => controller.exit()
+  )
 
   def show(): Unit =
     frame.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE)

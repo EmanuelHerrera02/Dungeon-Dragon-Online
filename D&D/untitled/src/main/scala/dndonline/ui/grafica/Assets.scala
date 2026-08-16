@@ -20,6 +20,9 @@ object Assets:
   def woodBackground(): BufferedImage =
     image(fondosBaseDir, "Fondo Madera.png")
 
+  def tableBackground(): BufferedImage =
+    image(fondosBaseDir, "Fondo.png")
+
   def image(baseDir: Path, fileName: String): BufferedImage =
     cache.computeIfAbsent(s"${baseDir.toString}/$fileName", _ => loadImage(baseDir, fileName))
 

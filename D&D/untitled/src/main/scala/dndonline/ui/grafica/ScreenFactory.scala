@@ -9,7 +9,7 @@ trait MenuScreenFactory:
   def createMenuScreen(onNewGame: () => Unit, onLoadGame: () => Unit, onExit: () => Unit): ScreenView
 
 trait GameScreenFactory:
-  def createGameScreen(): ScreenView
+  def createGameScreen(onMainMenu: () => Unit, onExit: () => Unit): ScreenView
 
 trait ScreenFactory extends StartScreenFactory, MenuScreenFactory, GameScreenFactory
 
@@ -39,9 +39,11 @@ private object DefaultScreenFactory extends ScreenFactory:
     )
     ScreenView(panel)
 
-  override def createGameScreen(): ScreenView =
+  override def createGameScreen(onMainMenu: () => Unit, onExit: () => Unit): ScreenView =
     val panel = new GameScreenPanel(
-      background = Assets.woodBackground()
+      background = Assets.tableBackground(),
+      onMainMenu = () => onMainMenu(),
+      onExit = () => onExit()
     )
     ScreenView(panel)
 
