@@ -39,7 +39,8 @@ Una aplicación que se ejecuta, muestra su menú principal y reconoce a un jugad
 
 ## Sprint 2 — Modelo de datos y gestión de campañas
 
-**Prioridad:** Crítica  
+**Prioridad:** Crítica
+
 **Duración estimada:** 2 semanas
 
 ### Objetivo
