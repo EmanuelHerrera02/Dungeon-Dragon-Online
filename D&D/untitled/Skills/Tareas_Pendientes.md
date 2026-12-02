@@ -3,7 +3,7 @@
 Registro operativo del plan de sprints. La fuente de alcance es [Plan_Sprints_Dungeon_Dragons_Online.txt](../Plan_Sprints_Dungeon_Dragons_Online.txt). Las tareas comienzan pendientes; solo se marcan `[x]` tras verificarlas contra el código con la skill [seguimiento-tareas](seguimiento-tareas/SKILL.md).
 
 Última revisión: 2026-12-02
-Resumen: 5 de 7 tareas verificadas como completas; 2 siguen pendientes.
+Resumen: 6 de 7 tareas verificadas como completas; 1 sigue pendiente.
 
 ## Sprint 1 — Estructura inicial y configuración del jugador
 
@@ -19,7 +19,7 @@ Establecer la estructura base de la aplicación y permitir que un jugador inicie
 - [x] Crear la estructura general del proyecto.
 - [x] Implementar el punto de entrada (Main).
 - [x] Crear la ventana principal y el menú de inicio.
-- [ ] Implementar la pantalla de configuración inicial del jugador.
+- [x] Implementar la pantalla de configuración inicial del jugador.
 - [ ] Solicitar un nombre de jugador al iniciar por primera vez.
 - [x] Crear automáticamente el directorio local del jugador.
 - [x] Organizar los directorios donde se almacenarán sus datos.
@@ -57,3 +57,9 @@ Una aplicación que se ejecuta, muestra su menú principal y reconoce a un jugad
 - `PlayerDataDirectories.prepare()` crea la raíz y los subdirectorios necesarios; `Main` lo llama en el arranque antes de mostrar la aplicación.
 - Skills aplicadas: SOLID (preparación encapsulada en el modelo), Clean Code (método con propósito claro), MVC/MVVM (sin lógica visual), Sistema de funcionamiento (directorios se preparan al iniciar) y Seguimiento de tareas (tarea Sprint 1 comprobada en el flujo de arranque).
 - Verificación: la compilación inicial de este cambio falló porque Windows denegó reemplazar el JAR `target/.../compiler-bridge/scala3-sbt-bridge-3.8.4.jar`; el reintento con permiso ampliado falló igual. La compilación anterior a este cambio sí había terminado correctamente.
+
+**Revisión de implementación del 2026-12-02 — pantalla de configuración:**
+
+- `src/main/scala/dndonline/ui/grafica/PlayerSetupPanel.scala` implementa la vista inicial, entrada de nombre, validación de campo vacío y acción de continuar; `GameApp.scala` registra la pantalla y la muestra cuando no hay perfil cargado.
+- Skills aplicadas: SOLID (vista separada del acceso a datos), Clean Code (componentes y nombres con propósito), MVC/MVVM (la vista notifica mediante callback), Sistema de funcionamiento (flujo de inicio hacia configuración) y Seguimiento de tareas (tarea de pantalla contrastada con Sprint 1).
+- Verificación: no se pudo completar `sbt --batch compile`; el proceso falla al reemplazar un JAR generado en `target` con `AccessDeniedException`. El flujo se revisó estáticamente; falta verificación compilada.

@@ -19,6 +19,15 @@
 - Sistema de funcionamiento: `Main` prepara las carpetas antes de mostrar la UI.
 - Seguimiento de tareas: Sprint 1 actualizado con evidencia en `Main.scala` y `PlayerDataDirectories.scala`.
 - Verificación técnica: compilación intentada dos veces; ambas bloqueadas por acceso denegado al reemplazo del JAR del compiler bridge en `target`.
+
+### Tarea: pantalla de configuración inicial del jugador
+
+- SOLID: `PlayerSetupPanel` gestiona la presentación y entrega el nombre mediante callback.
+- Clean Code: la validación y presentación de error son breves y explícitas.
+- MVC/MVVM: `GameApp` conecta el evento de la vista al flujo de navegación.
+- Sistema de funcionamiento: la pantalla se muestra como primera pantalla si falta perfil.
+- Seguimiento de tareas: tarea de pantalla marcada como completa en `Skills/Tareas_Pendientes.md`.
+- Verificación técnica: compilación bloqueada por `AccessDeniedException` al reemplazar un JAR generado bajo `target`; inspección estática aplicada.
 **Proyecto:** D&D Online  
 **Fecha:** 24/07/2026  
 **Archivos Analizados:** 8 archivos Scala

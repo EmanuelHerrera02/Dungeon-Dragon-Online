@@ -5,7 +5,9 @@ import javax.swing.{JFrame, WindowConstants}
 
 final class GameApp(
     screens: ScreenManager,
-    factory: ScreenFactory
+    factory: ScreenFactory,
+    initialPlayerName: Option[String] = None,
+    onPlayerConfigured: String => Unit = _ => ()
 ):
   private val frame = new JFrame("D&D Online")
   private val controller: AppController = DefaultAppController(frame, screens)
@@ -19,6 +21,12 @@ final class GameApp(
     () => controller.start(),
     () => controller.exit()
   )
+  private val setupScreen = ScreenView(new PlayerSetupPanel(
+    background = Assets.screenBackground(Assets.ScreenBackground.Start),
+    onContinue = name =>
+      onPlayerConfigured(name)
+      screens.show("start")
+  ))
 
   def show(): Unit =
     frame.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE)
@@ -29,8 +37,10 @@ final class GameApp(
     screens.register("start", startScreen)
     screens.register("menu", menuScreen)
     screens.register("game", gameScreen)
+    screens.register("setup", setupScreen)
     frame.setContentPane(screens.root)
-    screens.show("start")
+    frame.setTitle(initialPlayerName.fold("D&D Online")(name => s"D&D Online — $name"))
+    screens.show(if initialPlayerName.isDefined then "start" else "setup")
     frame.setVisible(true)
 
 object GameApp:
