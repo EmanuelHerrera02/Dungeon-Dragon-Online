@@ -1,5 +1,11 @@
 # 📊 REPORTE DE EJECUCIÓN DE SKILLS
 
+## Registro de Sprint 2 en tareas pendientes — 2026-12-02
+
+- Seguimiento de tareas: se comparó el bloque Sprint 2 del plan TXT y se incorporaron objetivo, prioridad, duración, siete tareas, resultado esperado y cinco criterios, todos pendientes.
+- Sistema de funcionamiento: se mantuvo el orden por sprint y el alcance copiado corresponde al Sprint 2 de la hoja de ruta.
+- SOLID, Clean Code y MVC/MVVM: no aplican a este cambio porque solo se editó documentación y no código.
+
 ## Revisión de implementación — Sprint 1 (2026-12-02)
 
 ### Tarea: organizar directorios locales del jugador

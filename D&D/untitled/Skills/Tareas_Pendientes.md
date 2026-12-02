@@ -7,7 +7,8 @@ Resumen: 7 de 7 tareas implementadas; 1 criterio de finalización queda pendient
 
 ## Sprint 1 — Estructura inicial y configuración del jugador
 
-**Prioridad:** Crítica  
+**Prioridad:** Crítica
+
 **Duración estimada:** 2 semanas
 
 ### Objetivo
@@ -35,6 +36,37 @@ Una aplicación que se ejecuta, muestra su menú principal y reconoce a un jugad
 - [x] Se puede configurar el nombre del jugador.
 - [x] El directorio se crea automáticamente si no existe.
 - [x] Al volver a iniciar, se reconoce la configuración anterior.
+
+## Sprint 2 — Modelo de datos y gestión de campañas
+
+**Prioridad:** Crítica  
+**Duración estimada:** 2 semanas
+
+### Objetivo
+
+Implementar la estructura lógica del sistema y permitir crear y administrar campañas.
+
+### Tareas
+
+- [ ] Crear las entidades principales: Jugador, Campaña y Personaje.
+- [ ] Establecer las relaciones entre las entidades.
+- [ ] Implementar la creación de campañas.
+- [ ] Registrar al creador como Master inicial.
+- [ ] Crear una pantalla para visualizar las campañas disponibles.
+- [ ] Implementar la selección de una campaña.
+- [ ] Establecer una estructura independiente para cada campaña.
+
+### Resultado esperado
+
+Un jugador puede crear campañas, visualizarlas y seleccionar una para ingresar.
+
+### Criterios de finalización
+
+- [ ] Se pueden crear múltiples campañas.
+- [ ] Cada campaña tiene un identificador único.
+- [ ] El creador queda registrado como Master.
+- [ ] Las campañas mantienen sus propios datos.
+- [ ] Se puede seleccionar una campaña existente.
 
 ## Notas de verificación
 
