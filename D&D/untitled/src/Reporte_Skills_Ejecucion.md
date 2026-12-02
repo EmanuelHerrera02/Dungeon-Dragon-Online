@@ -1,4 +1,15 @@
 # 📊 REPORTE DE EJECUCIÓN DE SKILLS
+
+## Revisión de implementación — Sprint 1 (2026-12-02)
+
+### Tarea: organizar directorios locales del jugador
+
+- SOLID: `PlayerDataDirectories` concentra la definición de rutas; no mezcla persistencia ni presentación.
+- Clean Code: nombres claros y rutas agrupadas por propósito.
+- MVC/MVVM: el objeto pertenece al modelo y no depende de Swing.
+- Sistema de funcionamiento: perfil, campañas, personajes y recursos quedan bajo el directorio local del jugador.
+- Seguimiento de tareas: se contrastó con el plan y se actualizó `Skills/Tareas_Pendientes.md`.
+- Verificación técnica: `sbt --batch compile` correcto.
 **Proyecto:** D&D Online  
 **Fecha:** 24/07/2026  
 **Archivos Analizados:** 8 archivos Scala
