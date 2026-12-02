@@ -10,6 +10,15 @@
 - Sistema de funcionamiento: perfil, campañas, personajes y recursos quedan bajo el directorio local del jugador.
 - Seguimiento de tareas: se contrastó con el plan y se actualizó `Skills/Tareas_Pendientes.md`.
 - Verificación técnica: `sbt --batch compile` correcto.
+
+### Tarea: crear automáticamente el directorio local del jugador
+
+- SOLID: `PlayerDataDirectories.prepare()` encapsula la creación de la estructura.
+- Clean Code: la inicialización se expresa con un método de propósito único.
+- MVC/MVVM: la preparación de almacenamiento queda fuera de la vista.
+- Sistema de funcionamiento: `Main` prepara las carpetas antes de mostrar la UI.
+- Seguimiento de tareas: Sprint 1 actualizado con evidencia en `Main.scala` y `PlayerDataDirectories.scala`.
+- Verificación técnica: compilación intentada dos veces; ambas bloqueadas por acceso denegado al reemplazo del JAR del compiler bridge en `target`.
 **Proyecto:** D&D Online  
 **Fecha:** 24/07/2026  
 **Archivos Analizados:** 8 archivos Scala
