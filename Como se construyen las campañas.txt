@@ -1,0 +1,12 @@
+1° Primero se crean todos los personajes, se le conoce como la sesión 0.
+
+2° Se establece la campaña, se establece la historia principal (La base de la historia). 
+
+3° Establecer checkpoints.
+
+4° Un modulo preestablecido, tiene los caminos ya definidos para tomar, para no desviarse del camino principal.
+
+5° Viene estipulado la marca a superar con los dados a acciones predefinidas, pero si un jugador se sale de la norma entonces el DM debe improvisar.
+
+
+

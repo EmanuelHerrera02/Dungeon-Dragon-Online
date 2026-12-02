@@ -1,0 +1,343 @@
+DUNGEON & DRAGONS ONLINE PLAN DE DESARROLLO ORGANIZADO EN SPRINTS
+
+Hoja de ruta del proyecto Planificación de funcionalidades, tareas
+técnicas, resultados esperados y criterios de finalización.
+
+RESUMEN GENERAL - Cantidad de Sprints: 11 - Duración estimada por
+Sprint: 2 semanas - Duración total estimada: 22 semanas (aproximadamente
+cinco meses y medio) - Metodología: Scrum adaptado a desarrollo
+individual
+
+============================================================ 1.
+ORGANIZACIÓN GENERAL
+============================================================
+
+El proyecto se organiza en Sprints de dos semanas. Cada Sprint tiene un
+objetivo concreto y debe finalizar con un conjunto de funcionalidades
+implementadas y verificables. La planificación está pensada para un
+desarrollo individual y puede ajustarse según el avance real.
+
+============================================================ 2.
+CRONOGRAMA GENERAL
+============================================================
+
+Sprint 1 - Estructura inicial y configuración del jugador Sprint 2 -
+Modelo de datos y gestión de campañas Sprint 3 - Gestión de personajes y
+hojas de personaje Sprint 4 - Simulación de dados Sprint 5 -
+Persistencia de datos Sprint 6 - Arquitectura cliente-servidor y
+conectividad Sprint 7 - Sincronización y multijugador Sprint 8 -
+Administración de Master, permisos y visibilidad Sprint 9 - Sistema de
+mapas Sprint 10 - Integración de Inteligencia Artificial Sprint 11 -
+Integración, pruebas y despliegue
+
+Duración estimada total: 22 semanas, suponiendo que los Sprints se
+desarrollen de manera consecutiva.
+
+============================================================ SPRINT 01 -
+ESTRUCTURA INICIAL Y CONFIGURACIÓN DEL JUGADOR
+============================================================
+
+Prioridad: Crítica Duración: 2 semanas
+
+OBJETIVO Establecer la estructura base de la aplicación y permitir que
+un jugador inicie el programa y se identifique localmente.
+
+TAREAS 1. Crear la estructura general del proyecto. 2. Implementar el
+punto de entrada (Main). 3. Crear la ventana principal y el menú de
+inicio. 4. Implementar la pantalla de configuración inicial del jugador.
+5. Solicitar un nombre de jugador al iniciar por primera vez. 6. Crear
+automáticamente el directorio local del jugador. 7. Organizar los
+directorios donde se almacenarán sus datos.
+
+RESULTADO ESPERADO Una aplicación que se ejecuta, muestra su menú
+principal y reconoce a un jugador mediante su directorio local.
+
+CRITERIOS DE FINALIZACIÓN - La aplicación inicia correctamente. - El
+menú principal funciona. - Se puede configurar el nombre del jugador. -
+El directorio se crea automáticamente si no existe. - Al volver a
+iniciar, se reconoce la configuración anterior.
+
+============================================================ SPRINT 02 -
+MODELO DE DATOS Y GESTIÓN DE CAMPAÑAS
+============================================================
+
+Prioridad: Crítica Duración: 2 semanas
+
+OBJETIVO Implementar la estructura lógica del sistema y permitir crear y
+administrar campañas.
+
+TAREAS 1. Crear las entidades principales: Jugador, Campaña y Personaje.
+2. Establecer las relaciones entre las entidades. 3. Implementar la
+creación de campañas. 4. Registrar al creador como Master inicial. 5.
+Crear una pantalla para visualizar las campañas disponibles. 6.
+Implementar la selección de una campaña. 7. Establecer una estructura
+independiente para cada campaña.
+
+RESULTADO ESPERADO Un jugador puede crear campañas, visualizarlas y
+seleccionar una para ingresar.
+
+CRITERIOS DE FINALIZACIÓN - Se pueden crear múltiples campañas. - Cada
+campaña tiene un identificador único. - El creador queda registrado como
+Master. - Las campañas mantienen sus propios datos. - Se puede
+seleccionar una campaña existente.
+
+============================================================ SPRINT 03 -
+GESTIÓN DE PERSONAJES Y HOJAS DE PERSONAJE
+============================================================
+
+Prioridad: Crítica Duración: 2 semanas
+
+OBJETIVO Desarrollar el sistema de personajes y su correspondiente hoja
+de personaje.
+
+TAREAS 1. Implementar la creación de personajes. 2. Diseñar la
+estructura de la hoja de personaje. 3. Incorporar atributos y
+características correspondientes. 4. Implementar los cálculos
+automáticos de la hoja. 5. Asociar cada personaje a una campaña. 6.
+Permitir que un jugador tenga diferentes personajes en distintas
+campañas. 7. Implementar la edición de personajes. 8. Incorporar la
+importación y exportación de personajes.
+
+RESULTADO ESPERADO Los jugadores pueden crear personajes y administrar
+sus características dentro de cada campaña, además de importar y
+exportar hojas.
+
+CRITERIOS DE FINALIZACIÓN - Se pueden crear y modificar personajes. -
+Cada personaje pertenece a una campaña específica. - Los cálculos
+automáticos funcionan. - Los personajes de campañas distintas mantienen
+su progreso independiente. - Se pueden exportar e importar hojas de
+personaje según las reglas de la campaña.
+
+============================================================ SPRINT 04 -
+SIMULACIÓN DE DADOS
+============================================================
+
+Prioridad: Media Duración: 2 semanas
+
+OBJETIVO Implementar el sistema de tiradas de dados para utilizar
+durante las partidas.
+
+TAREAS 1. Crear el módulo de simulación de dados. 2. Implementar los
+diferentes tipos de dados. 3. Permitir seleccionar la cantidad de dados.
+4. Implementar el cálculo de resultados. 5. Mostrar los resultados en
+pantalla. 6. Incorporar un historial de tiradas.
+
+RESULTADO ESPERADO Los jugadores pueden realizar tiradas de dados y
+consultar sus resultados.
+
+CRITERIOS DE FINALIZACIÓN - Se pueden lanzar diferentes tipos de
+dados. - Se puede seleccionar la cantidad. - Los resultados están dentro
+de los rangos correspondientes. - El resultado se muestra
+inmediatamente. - El historial conserva las tiradas realizadas durante
+la sesión.
+
+============================================================ SPRINT 05 -
+PERSISTENCIA DE DATOS
+============================================================
+
+Prioridad: Crítica Duración: 2 semanas
+
+OBJETIVO Implementar el almacenamiento y la recuperación de la
+información del sistema.
+
+TAREAS 1. Definir el mecanismo de almacenamiento. 2. Implementar el
+guardado de campañas. 3. Implementar el guardado de personajes. 4.
+Guardar inventarios, misiones y progreso narrativo. 5. Implementar la
+carga de campañas. 6. Implementar la recuperación del estado de una
+campaña. 7. Garantizar que las campañas sean independientes.
+
+RESULTADO ESPERADO El sistema puede cerrar y volver a abrir una campaña
+sin perder su progreso.
+
+CRITERIOS DE FINALIZACIÓN - Se pueden guardar campañas. - Se pueden
+recuperar campañas guardadas. - Se conserva el estado de los
+personajes. - Se conserva el progreso de la partida. - No se mezclan los
+datos de campañas diferentes.
+
+============================================================ SPRINT 06 -
+ARQUITECTURA CLIENTE-SERVIDOR Y CONECTIVIDAD
+============================================================
+
+Prioridad: Crítica Duración: 2 semanas
+
+OBJETIVO Establecer la comunicación entre los clientes y el servidor.
+
+TAREAS 1. Implementar la estructura del servidor. 2. Implementar la
+estructura del cliente. 3. Establecer el protocolo de comunicación. 4.
+Implementar la conexión entre cliente y servidor. 5. Permitir que un
+jugador se conecte a una campaña. 6. Gestionar las conexiones activas.
+7. Implementar la desconexión de jugadores.
+
+RESULTADO ESPERADO Dos o más jugadores pueden conectarse al mismo
+servidor y acceder a una campaña compartida.
+
+CRITERIOS DE FINALIZACIÓN - El servidor puede iniciarse
+independientemente. - Un cliente puede conectarse al servidor. - Se
+pueden establecer múltiples conexiones. - El servidor identifica a los
+jugadores conectados. - Se gestionan correctamente las desconexiones.
+
+============================================================ SPRINT 07 -
+SINCRONIZACIÓN Y MULTIJUGADOR
+============================================================
+
+Prioridad: Crítica Duración: 2 semanas
+
+OBJETIVO Conseguir que todos los jugadores compartan el mismo estado de
+campaña.
+
+TAREAS 1. Implementar el estado global de la campaña en el servidor. 2.
+Establecer un mecanismo de actualización entre clientes. 3. Sincronizar
+los cambios realizados en personajes. 4. Sincronizar las tiradas de
+dados. 5. Sincronizar los cambios en el progreso de la campaña. 6.
+Implementar la reconexión automática. 7. Garantizar que el servidor sea
+la autoridad sobre el estado compartido.
+
+RESULTADO ESPERADO Cuando un jugador realiza una acción, los demás
+reciben la actualización correspondiente.
+
+CRITERIOS DE FINALIZACIÓN - Los jugadores visualizan el mismo estado
+compartido. - Las modificaciones se reflejan en los demás clientes. - No
+se producen inconsistencias en los datos. - Un jugador puede
+reconectarse. - El estado de la campaña se mantiene en el servidor.
+
+============================================================ SPRINT 08 -
+ADMINISTRACIÓN DE MASTER, PERMISOS Y VISIBILIDAD
+============================================================
+
+Prioridad: Crítica Duración: 2 semanas
+
+OBJETIVO Implementar las reglas de administración de campañas y las
+restricciones de información.
+
+TAREAS 1. Implementar la transferencia de la credencial de Master. 2.
+Permitir que el Master administre la campaña. 3. Implementar los
+permisos correspondientes a cada jugador. 4. Implementar el ocultamiento
+selectivo de información. 5. Garantizar que los clientes reciban
+únicamente la información que pueden visualizar. 6. Implementar la
+selección de los modos Humano, Asistido e IA. 7. Implementar las reglas
+de transición entre modos. 8. Exigir la selección de un nuevo Master al
+abandonar el Modo IA.
+
+RESULTADO ESPERADO Las campañas pueden administrarse respetando los
+permisos y las reglas de dirección establecidas.
+
+CRITERIOS DE FINALIZACIÓN - Se puede transferir la credencial de
+Master. - Los permisos se respetan. - Los jugadores no pueden visualizar
+información restringida. - Se pueden seleccionar los tres modos. - Al
+abandonar el Modo IA es obligatorio designar un nuevo Master.
+
+============================================================ SPRINT 09 -
+SISTEMA DE MAPAS
+============================================================
+
+Prioridad: Media Duración: 2 semanas
+
+OBJETIVO Implementar la biblioteca de mapas y su integración con las
+campañas.
+
+TAREAS 1. Diseñar la estructura de almacenamiento de mapas. 2. Crear una
+biblioteca de mapas predeterminados. 3. Implementar la visualización de
+mapas. 4. Permitir que el Master seleccione un mapa. 5. Asociar mapas a
+campañas. 6. Implementar el cambio de mapa según el contexto narrativo.
+7. Establecer las restricciones de visibilidad de los mapas.
+
+RESULTADO ESPERADO El Master puede seleccionar y cambiar mapas durante
+una campaña, mientras los jugadores visualizan la información
+correspondiente.
+
+CRITERIOS DE FINALIZACIÓN - Existe una biblioteca de mapas. - Se pueden
+seleccionar mapas. - Los mapas pueden asociarse a campañas. - Se pueden
+cambiar durante la partida. - Se respetan las restricciones de
+visibilidad.
+
+============================================================ SPRINT 10 -
+INTEGRACIÓN DE INTELIGENCIA ARTIFICIAL
+============================================================
+
+Prioridad: Alta complejidad Duración: 2 semanas
+
+OBJETIVO Incorporar la Inteligencia Artificial para asistir en la
+dirección de campañas y en la creación de personajes.
+
+TAREAS 1. Investigar y seleccionar el mecanismo de integración con IA.
+2. Implementar la comunicación con el modelo de IA. 3. Implementar el
+Modo Asistido. 4. Permitir que la IA proponga historia, personalidad y
+apariencia de personajes. 5. Implementar la asistencia narrativa al
+Master. 6. Implementar el Modo IA. 7. Permitir que la IA asuma el rol de
+Dungeon Master. 8. Integrar la IA con el estado de la campaña. 9.
+Garantizar que las propuestas respeten las reglas establecidas.
+
+RESULTADO ESPERADO El sistema dispone de los tres modos de dirección y
+puede utilizar la IA para asistir al Master o asumir su función.
+
+CRITERIOS DE FINALIZACIÓN - La IA puede generar propuestas narrativas. -
+La IA puede colaborar con el Master. - La IA puede asumir el rol de
+Dungeon Master. - La IA recibe el contexto necesario de la campaña. - Se
+respetan las reglas de la campaña. - Se cumplen las reglas de transición
+y selección de Master.
+
+============================================================ SPRINT 11 -
+INTEGRACIÓN, PRUEBAS Y DESPLIEGUE
+============================================================
+
+Prioridad: Cierre del proyecto Duración: 2 semanas
+
+OBJETIVO Verificar que todos los módulos funcionen correctamente en
+conjunto y preparar una versión estable del sistema.
+
+TAREAS 1. Realizar pruebas de integración. 2. Probar campañas con
+múltiples jugadores. 3. Verificar la persistencia y recuperación de
+datos. 4. Probar los cambios de Master y de modos de dirección. 5.
+Verificar permisos y restricciones de visibilidad. 6. Probar la
+reconexión de clientes. 7. Realizar pruebas de los módulos de IA. 8.
+Corregir errores encontrados. 9. Optimizar el rendimiento. 10. Preparar
+el despliegue del servidor y los clientes.
+
+RESULTADO ESPERADO Una versión funcional e integrada de Dungeon &
+Dragons Online, preparada para utilizarse en campañas multijugador.
+
+CRITERIOS DE FINALIZACIÓN - Los módulos funcionan correctamente en
+conjunto. - No existen errores críticos conocidos. - Se pueden crear y
+jugar campañas multijugador. - Los datos se conservan correctamente. -
+Los tres modos de dirección funcionan. - El sistema puede ejecutarse en
+un entorno de despliegue.
+
+============================================================ 3. HITOS Y
+PRODUCTO MÍNIMO VIABLE (MVP)
+============================================================
+
+Se propone alcanzar una primera versión jugable al finalizar el Sprint
+7. En ese punto, el sistema debería permitir crear campañas, administrar
+personajes, realizar tiradas, guardar el progreso y conectar varios
+jugadores con un estado compartido.
+
+ALCANCE ESPERADO DEL MVP - Creación y selección de campañas. - Creación
+y administración de personajes y hojas de personaje. - Simulación de
+dados. - Guardado y recuperación del progreso. - Conexión de múltiples
+jugadores. - Sincronización del estado de la campaña.
+
+SPRINTS POSTERIORES AL MVP Los Sprints 8, 9 y 10 amplían la experiencia
+con administración de Master, permisos y visibilidad, mapas e
+Inteligencia Artificial. El Sprint 11 integra, prueba y prepara el
+despliegue del sistema.
+
+============================================================ 4.
+CONSIDERACIONES PARA EL DESARROLLO
+============================================================
+
+-   Incluir pruebas en todos los Sprints; el Sprint 11 se reserva para
+    pruebas generales y de integración.
+-   Diseñar desde el inicio las entidades y servicios considerando la
+    futura arquitectura cliente-servidor.
+-   Separar la lógica de negocio de las interfaces gráficas para poder
+    reutilizarla desde el cliente y el servidor.
+-   Mantener las reglas del juego bajo el control de la lógica del
+    sistema; la IA debe respetarlas y no modificarlas arbitrariamente.
+-   La importación y exportación de personajes se incluye en el Sprint
+    3, una vez definida la estructura de la hoja.
+
+PLANTILLA DE TRABAJO PARA CADA SPRINT 1. Objetivo: qué se busca
+conseguir. 2. Historias de usuario: qué necesita hacer el usuario. 3.
+Tareas técnicas: clases, métodos, interfaces y componentes a
+desarrollar. 4. Pruebas: cómo verificar el funcionamiento. 5. Revisión:
+qué se completó y qué queda pendiente.

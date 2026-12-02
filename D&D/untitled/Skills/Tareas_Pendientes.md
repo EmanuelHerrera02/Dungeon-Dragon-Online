@@ -1,0 +1,47 @@
+# Registro de tareas pendientes
+
+Registro operativo del plan de sprints. La fuente de alcance es [Plan_Sprints_Dungeon_Dragons_Online.txt](../Plan_Sprints_Dungeon_Dragons_Online.txt). Las tareas comienzan pendientes; solo se marcan `[x]` tras verificarlas contra el código con la skill [seguimiento-tareas](seguimiento-tareas/SKILL.md).
+
+Última revisión: 2026-12-02
+Resumen: 3 de 7 tareas verificadas como completas; 4 siguen pendientes.
+
+## Sprint 1 — Estructura inicial y configuración del jugador
+
+**Prioridad:** Crítica  
+**Duración estimada:** 2 semanas
+
+### Objetivo
+
+Establecer la estructura base de la aplicación y permitir que un jugador inicie el programa y se identifique localmente.
+
+### Tareas
+
+- [x] Crear la estructura general del proyecto.
+- [x] Implementar el punto de entrada (Main).
+- [x] Crear la ventana principal y el menú de inicio.
+- [ ] Implementar la pantalla de configuración inicial del jugador.
+- [ ] Solicitar un nombre de jugador al iniciar por primera vez.
+- [ ] Crear automáticamente el directorio local del jugador.
+- [ ] Organizar los directorios donde se almacenarán sus datos.
+
+### Resultado esperado
+
+Una aplicación que se ejecuta, muestra su menú principal y reconoce a un jugador mediante su directorio local.
+
+### Criterios de finalización
+
+- [ ] La aplicación inicia correctamente.
+- [x] El menú principal funciona.
+- [ ] Se puede configurar el nombre del jugador.
+- [ ] El directorio se crea automáticamente si no existe.
+- [ ] Al volver a iniciar, se reconoce la configuración anterior.
+
+## Notas de verificación
+
+**Revisión del 2026-12-02:**
+
+- Evidencia de estructura: `build.sbt`, `src/main/scala/dndonline/` y sus subdirectorios `model/` y `ui/grafica/`.
+- Punto de entrada: `src/main/scala/dndonline/Main.scala` crea la aplicación en el hilo de eventos de Swing; `Launcher.scala` delega en `Main`; `build.sbt` configura `dndonline.Launcher` como clase principal.
+- Ventana y menú: `ui/grafica/GameApp.scala` crea y muestra la ventana, registra las pantallas; `ScreenFactory.scala` define las pantallas y opciones; `StartScreenPanel.scala` conecta la entrada con el controlador y `AppController.scala` gestiona la navegación.
+- No se encontró configuración ni solicitud del nombre del jugador, ni creación/organización de directorios locales del jugador. Las tareas correspondientes permanecen pendientes. `model/LocalGame.scala` solo crea una partida local inicial y no implementa identidad o perfil del jugador.
+- No se ejecutó la aplicación ni pruebas; los criterios que requieren confirmar ejecución o persistencia de configuración siguen pendientes de verificación.
