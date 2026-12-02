@@ -16,12 +16,21 @@ final class LocalPlayerProfileStore(directories: PlayerDataDirectories):
       Option(properties.getProperty("player.name"))
         .map(_.trim)
         .filter(_.nonEmpty)
-        .map(PlayerProfile(_))
+        .map { name =>
+          val profileId = Option(properties.getProperty("player.id"))
+            .map(_.trim)
+            .filter(_.nonEmpty)
+            .getOrElse(java.util.UUID.randomUUID().toString)
+          val profile = PlayerProfile(name, profileId)
+          if properties.getProperty("player.id") == null then save(profile)
+          profile
+        }
 
   def save(profile: PlayerProfile): Unit =
     directories.prepare()
     val properties = new Properties()
     properties.setProperty("player.name", profile.name.trim)
+    properties.setProperty("player.id", profile.id)
     Using.resource(Files.newOutputStream(
       directories.profileFile,
       StandardOpenOption.CREATE,

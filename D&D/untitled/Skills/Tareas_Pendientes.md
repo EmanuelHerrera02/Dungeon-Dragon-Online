@@ -49,7 +49,7 @@ Implementar la estructura lógica del sistema y permitir crear y administrar cam
 
 ### Tareas
 
-- [ ] Crear las entidades principales: Jugador, Campaña y Personaje.
+- [x] Crear las entidades principales: Jugador, Campaña y Personaje.
 - [ ] Establecer las relaciones entre las entidades.
 - [ ] Implementar la creación de campañas.
 - [ ] Registrar al creador como Master inicial.
@@ -70,6 +70,12 @@ Un jugador puede crear campañas, visualizarlas y seleccionar una para ingresar.
 - [ ] Se puede seleccionar una campaña existente.
 
 ## Notas de verificación
+
+**Implementación del Sprint 2 — entidades principales (2026-12-02):**
+
+- Añadidas las entidades `Player`, `Campaign` y `Character` en `src/main/scala/dndonline/model/`, cada una con validación de identidad/nombre. `PlayerProfile` ahora conserva un identificador estable; los perfiles antiguos reciben uno al cargarse y se migran al archivo existente.
+- Skills aplicadas: SOLID (entidades independientes), Clean Code (nombres claros y validación local), MVC/MVVM (modelos sin UI), Sistema de funcionamiento (identidad estable del jugador) y Seguimiento de tareas (alcance contrastado con Sprint 2).
+- Verificación: revisión estática del modelo y `git diff --check`; no se ejecutaron pruebas.
 
 **Revisión inicial previa a implementación (2026-12-02):**
 
