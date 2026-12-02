@@ -9,6 +9,15 @@
 - Seguimiento de tareas: primera tarea del Sprint 2 marcada completa; relación entre entidades aún pendiente.
 - Verificación: revisión estática y `git diff --check`; no se ejecutaron pruebas.
 
+### Sprint 2 — relaciones de campaña y personaje (2026-12-02)
+
+- SOLID: relaciones de dominio alojadas en los modelos correspondientes.
+- Clean Code: campos y validaciones nombrados según su intención.
+- MVC/MVVM: relaciones sin acoplamiento a Swing o persistencia.
+- Sistema de funcionamiento: el creador y participantes se identifican en la campaña; el personaje identifica campaña y jugador propietario.
+- Seguimiento de tareas: segunda tarea del Sprint 2 marcada completa; creación de campañas aún pendiente.
+- Verificación: inspección estática y `git diff --check`; no se ejecutaron pruebas.
+
 ## Registro de Sprint 2 en tareas pendientes — 2026-12-02
 
 - Seguimiento de tareas: se comparó el bloque Sprint 2 del plan TXT y se incorporaron objetivo, prioridad, duración, siete tareas, resultado esperado y cinco criterios, todos pendientes.
