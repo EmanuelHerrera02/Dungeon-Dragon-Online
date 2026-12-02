@@ -51,7 +51,7 @@ Implementar la estructura lógica del sistema y permitir crear y administrar cam
 
 - [x] Crear las entidades principales: Jugador, Campaña y Personaje.
 - [x] Establecer las relaciones entre las entidades.
-- [ ] Implementar la creación de campañas.
+- [x] Implementar la creación de campañas.
 - [ ] Registrar al creador como Master inicial.
 - [ ] Crear una pantalla para visualizar las campañas disponibles.
 - [ ] Implementar la selección de una campaña.
@@ -63,8 +63,8 @@ Un jugador puede crear campañas, visualizarlas y seleccionar una para ingresar.
 
 ### Criterios de finalización
 
-- [ ] Se pueden crear múltiples campañas.
-- [ ] Cada campaña tiene un identificador único.
+- [x] Se pueden crear múltiples campañas.
+- [x] Cada campaña tiene un identificador único.
 - [ ] El creador queda registrado como Master.
 - [ ] Las campañas mantienen sus propios datos.
 - [ ] Se puede seleccionar una campaña existente.
@@ -82,6 +82,12 @@ Un jugador puede crear campañas, visualizarlas y seleccionar una para ingresar.
 - `Campaign` referencia creador, participantes y Master; `Character` referencia campaña y jugador propietario. Las entidades validan que las claves relacionadas no estén vacías y que el creador/Master pertenezcan al conjunto de participantes.
 - Skills aplicadas: SOLID (relaciones expresadas en el modelo), Clean Code (campos con nombres de dominio), MVC/MVVM (sin dependencias de vista), Sistema de funcionamiento (relaciones preparan pertenencia y propiedad) y Seguimiento de tareas (segunda tarea del Sprint 2 verificada).
 - Verificación: revisión estática y `git diff --check`; no se ejecutaron pruebas.
+
+**Implementación del Sprint 2 — creación de campañas (2026-12-02):**
+
+- `CampaignCatalog` define las operaciones para crear, listar y buscar campañas; `InMemoryCampaignCatalog` crea IDs UUID y permite mantener varias campañas durante la sesión.
+- Skills aplicadas: SOLID (catálogo detrás de una interfaz sustituible), Clean Code (operaciones pequeñas y nombres explícitos), MVC/MVVM (servicio/repositorio sin UI), Sistema de funcionamiento (campañas consultables por ID) y Seguimiento de tareas (creación y criterios de multiplicidad/ID verificados).
+- Verificación: inspección estática y `git diff --check`; persistencia aún pendiente en la tarea de estructura independiente por campaña.
 
 **Revisión inicial previa a implementación (2026-12-02):**
 

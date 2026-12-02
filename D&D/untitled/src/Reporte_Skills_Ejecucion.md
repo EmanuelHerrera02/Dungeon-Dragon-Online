@@ -18,6 +18,15 @@
 - Seguimiento de tareas: segunda tarea del Sprint 2 marcada completa; creación de campañas aún pendiente.
 - Verificación: inspección estática y `git diff --check`; no se ejecutaron pruebas.
 
+### Sprint 2 — creación de campañas (2026-12-02)
+
+- SOLID: `CampaignCatalog` permite reemplazar el catálogo en memoria por uno persistente.
+- Clean Code: operaciones explícitas de crear, listar y buscar.
+- MVC/MVVM: catálogo de dominio sin dependencias visuales.
+- Sistema de funcionamiento: IDs UUID permiten crear y consultar varias campañas en la sesión.
+- Seguimiento de tareas: tarea de creación y criterios de multiplicidad e ID verificados; Master y persistencia aún pendientes.
+- Verificación: revisión estática y `git diff --check`; no se ejecutaron pruebas.
+
 ## Registro de Sprint 2 en tareas pendientes — 2026-12-02
 
 - Seguimiento de tareas: se comparó el bloque Sprint 2 del plan TXT y se incorporaron objetivo, prioridad, duración, siete tareas, resultado esperado y cinco criterios, todos pendientes.
