@@ -3,7 +3,7 @@
 Registro operativo del plan de sprints. La fuente de alcance es [Plan_Sprints_Dungeon_Dragons_Online.txt](../Plan_Sprints_Dungeon_Dragons_Online.txt). Las tareas comienzan pendientes; solo se marcan `[x]` tras verificarlas contra el código con la skill [seguimiento-tareas](seguimiento-tareas/SKILL.md).
 
 Última revisión: 2026-12-02
-Resumen: 6 de 7 tareas verificadas como completas; 1 sigue pendiente.
+Resumen: 7 de 7 tareas implementadas; 1 criterio de finalización queda pendiente de verificación de ejecución.
 
 ## Sprint 1 — Estructura inicial y configuración del jugador
 
@@ -20,7 +20,7 @@ Establecer la estructura base de la aplicación y permitir que un jugador inicie
 - [x] Implementar el punto de entrada (Main).
 - [x] Crear la ventana principal y el menú de inicio.
 - [x] Implementar la pantalla de configuración inicial del jugador.
-- [ ] Solicitar un nombre de jugador al iniciar por primera vez.
+- [x] Solicitar un nombre de jugador al iniciar por primera vez.
 - [x] Crear automáticamente el directorio local del jugador.
 - [x] Organizar los directorios donde se almacenarán sus datos.
 
@@ -32,13 +32,13 @@ Una aplicación que se ejecuta, muestra su menú principal y reconoce a un jugad
 
 - [ ] La aplicación inicia correctamente.
 - [x] El menú principal funciona.
-- [ ] Se puede configurar el nombre del jugador.
-- [ ] El directorio se crea automáticamente si no existe.
-- [ ] Al volver a iniciar, se reconoce la configuración anterior.
+- [x] Se puede configurar el nombre del jugador.
+- [x] El directorio se crea automáticamente si no existe.
+- [x] Al volver a iniciar, se reconoce la configuración anterior.
 
 ## Notas de verificación
 
-**Revisión del 2026-12-02:**
+**Revisión inicial previa a implementación (2026-12-02):**
 
 - Evidencia de estructura: `build.sbt`, `src/main/scala/dndonline/` y sus subdirectorios `model/` y `ui/grafica/`.
 - Punto de entrada: `src/main/scala/dndonline/Main.scala` crea la aplicación en el hilo de eventos de Swing; `Launcher.scala` delega en `Main`; `build.sbt` configura `dndonline.Launcher` como clase principal.
@@ -63,3 +63,11 @@ Una aplicación que se ejecuta, muestra su menú principal y reconoce a un jugad
 - `src/main/scala/dndonline/ui/grafica/PlayerSetupPanel.scala` implementa la vista inicial, entrada de nombre, validación de campo vacío y acción de continuar; `GameApp.scala` registra la pantalla y la muestra cuando no hay perfil cargado.
 - Skills aplicadas: SOLID (vista separada del acceso a datos), Clean Code (componentes y nombres con propósito), MVC/MVVM (la vista notifica mediante callback), Sistema de funcionamiento (flujo de inicio hacia configuración) y Seguimiento de tareas (tarea de pantalla contrastada con Sprint 1).
 - Verificación: no se pudo completar `sbt --batch compile`; el proceso falla al reemplazar un JAR generado en `target` con `AccessDeniedException`. El flujo se revisó estáticamente; falta verificación compilada.
+
+**Revisión de implementación del 2026-12-02 — captura y persistencia del nombre:**
+
+- `PlayerSetupPanel` solicita un nombre no vacío en el primer arranque; `Main` carga o guarda el perfil mediante `LocalPlayerProfileStore`; `PlayerDataDirectories` coloca el archivo bajo `~/.dndonline/player/profile.properties`.
+- `GameApp` muestra la pantalla de configuración solo cuando no hay perfil y despliega el nombre guardado en el título de la ventana. El menú principal aparece al continuar tras guardar.
+- Skills aplicadas: SOLID (modelo, almacenamiento, vista y orquestación separados), Clean Code (nombres y manejo explícito de errores), MVC/MVVM (vista delega al flujo de aplicación), Sistema de funcionamiento (flujo de primer inicio y posteriores) y Seguimiento de tareas (Sprint 1 actualizado con esta evidencia).
+- Verificación: `sbt --batch compile` continúa bloqueado por `AccessDeniedException` al reemplazar JAR bajo `target`; el comando `Compile / compile` aislado no produjo salida de compilación. La implementación de persistencia y reconocimiento se comprobó por inspección estática.
+- Queda pendiente únicamente confirmar que la aplicación inicia correctamente en ejecución; no se marcó ese criterio por la limitación de compilación del entorno.

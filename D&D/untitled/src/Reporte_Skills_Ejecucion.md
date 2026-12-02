@@ -28,6 +28,15 @@
 - Sistema de funcionamiento: la pantalla se muestra como primera pantalla si falta perfil.
 - Seguimiento de tareas: tarea de pantalla marcada como completa en `Skills/Tareas_Pendientes.md`.
 - Verificación técnica: compilación bloqueada por `AccessDeniedException` al reemplazar un JAR generado bajo `target`; inspección estática aplicada.
+
+### Tareas: solicitar y conservar el nombre del jugador
+
+- SOLID: `PlayerProfile` modela el dato, `LocalPlayerProfileStore` persiste, `Main` coordina y la vista recoge la entrada.
+- Clean Code: operaciones de lectura/escritura están aisladas y los errores se comunican al usuario.
+- MVC/MVVM: `PlayerSetupPanel` emite el nombre mediante callback; la persistencia no está dentro de la vista.
+- Sistema de funcionamiento: primera ejecución configura perfil; siguientes ejecuciones cargan el nombre, omiten setup y lo muestran en el título.
+- Seguimiento de tareas: las cuatro tareas del Sprint 1 quedan implementadas; el criterio de arranque queda sin verificar.
+- Verificación técnica: compilación bloqueada al reemplazar un JAR del build de sbt en `target`; revisión estática realizada.
 **Proyecto:** D&D Online  
 **Fecha:** 24/07/2026  
 **Archivos Analizados:** 8 archivos Scala

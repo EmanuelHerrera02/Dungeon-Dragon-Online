@@ -6,7 +6,7 @@ import javax.swing.{JLabel, JOptionPane, JPanel, JTextField, SwingConstants}
 
 final class PlayerSetupPanel(
     background: BufferedImage,
-    onContinue: String => Unit
+    onContinue: String => Either[String, Unit]
 ) extends JPanel(new GridBagLayout):
 
   setOpaque(false)
@@ -28,7 +28,15 @@ final class PlayerSetupPanel(
   private val continueButton = ButtonStyler.create("Continuar", centered = true, width = 260, height = 56, fontSize = 18f)
   continueButton.addActionListener(_ =>
     val playerName = nameField.getText.trim
-    if playerName.nonEmpty then onContinue(playerName)
+    if playerName.nonEmpty then
+      onContinue(playerName) match
+        case Right(_) => ()
+        case Left(message) => JOptionPane.showMessageDialog(
+          this,
+          s"No se pudo guardar la configuración: $message",
+          "Error de configuración",
+          JOptionPane.ERROR_MESSAGE
+        )
     else JOptionPane.showMessageDialog(
       this,
       "Escribe un nombre para continuar.",

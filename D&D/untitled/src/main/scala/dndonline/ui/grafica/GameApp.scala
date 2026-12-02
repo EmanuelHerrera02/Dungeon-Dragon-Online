@@ -7,7 +7,7 @@ final class GameApp(
     screens: ScreenManager,
     factory: ScreenFactory,
     initialPlayerName: Option[String] = None,
-    onPlayerConfigured: String => Unit = _ => ()
+    onPlayerConfigured: String => Either[String, Unit] = _ => Right(())
 ):
   private val frame = new JFrame("D&D Online")
   private val controller: AppController = DefaultAppController(frame, screens)
@@ -24,8 +24,10 @@ final class GameApp(
   private val setupScreen = ScreenView(new PlayerSetupPanel(
     background = Assets.screenBackground(Assets.ScreenBackground.Start),
     onContinue = name =>
-      onPlayerConfigured(name)
-      screens.show("start")
+      onPlayerConfigured(name).map { _ =>
+        frame.setTitle(s"D&D Online — $name")
+        screens.show("start")
+      }
   ))
 
   def show(): Unit =
@@ -44,5 +46,8 @@ final class GameApp(
     frame.setVisible(true)
 
 object GameApp:
-  def apply(): GameApp =
-    new GameApp(new ScreenManager, ScreenFactory.default)
+  def apply(
+      initialPlayerName: Option[String] = None,
+      onPlayerConfigured: String => Either[String, Unit] = _ => Right(())
+  ): GameApp =
+    new GameApp(new ScreenManager, ScreenFactory.default, initialPlayerName, onPlayerConfigured)
