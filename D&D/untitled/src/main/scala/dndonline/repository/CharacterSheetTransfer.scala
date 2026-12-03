@@ -13,9 +13,13 @@ object CharacterSheetTransfer:
       StandardOpenOption.CREATE,
       StandardOpenOption.TRUNCATE_EXISTING,
       StandardOpenOption.WRITE
-    ))(CharacterSheetCodec.toProperties(sheet).store(_, "D&D Online character sheet export"))
+    )) { output =>
+      CharacterSheetCodec.toProperties(sheet).store(output, "D&D Online character sheet export")
+    }
 
   def importFor(character: Character, source: Path): CharacterSheet =
     val properties = new Properties()
-    Using.resource(Files.newInputStream(source))(properties.load)
+    Using.resource(Files.newInputStream(source)) { input =>
+      properties.load(input)
+    }
     CharacterSheetCodec.importFor(properties, character)
