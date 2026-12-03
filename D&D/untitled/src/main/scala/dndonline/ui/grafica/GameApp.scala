@@ -3,7 +3,7 @@ package dndonline.ui.grafica
 import java.awt.Dimension
 import javax.swing.{JFrame, WindowConstants}
 import dndonline.model.{Campaign, Player, PlayerProfile}
-import dndonline.repository.{CampaignCatalog, CharacterCatalog, CharacterSheetStore, CharacterSheetTransfer, InMemoryCampaignCatalog, InMemoryCharacterCatalog, InMemoryCharacterSheetStore}
+import dndonline.repository.{CampaignCatalog, CharacterCatalog, CharacterSheetStore, CharacterSheetTransfer, DiceRollHistory, InMemoryCampaignCatalog, InMemoryCharacterCatalog, InMemoryCharacterSheetStore, InMemoryDiceRollHistory}
 import dndonline.service.{DiceRoller, SecureDiceRoller}
 import java.nio.file.Path
 import scala.util.control.NonFatal
@@ -16,7 +16,8 @@ final class GameApp(
     campaignCatalog: CampaignCatalog = new InMemoryCampaignCatalog,
     characterCatalog: CharacterCatalog = new InMemoryCharacterCatalog,
     characterSheetStore: CharacterSheetStore = new InMemoryCharacterSheetStore,
-    diceRoller: DiceRoller = new SecureDiceRoller()
+    diceRoller: DiceRoller = new SecureDiceRoller(),
+    diceRollHistory: DiceRollHistory = new InMemoryDiceRollHistory
 ):
   private val frame = new JFrame("D&D Online")
   private val controller: AppController = DefaultAppController(frame, screens)
@@ -78,9 +79,13 @@ final class GameApp(
     val diceScreen = ScreenView(new DiceRollerPanel(
       background = Assets.screenBackground(Assets.ScreenBackground.Menu),
       onRoll = (dieType, quantity) =>
-        try Right(diceRoller.roll(dieType, quantity))
+        try
+          val roll = diceRoller.roll(dieType, quantity)
+          diceRollHistory.record(roll)
+          Right(roll)
         catch
           case NonFatal(error) => Left(Option(error.getMessage).getOrElse("No se pudo realizar la tirada.")),
+      loadHistory = () => diceRollHistory.list(),
       onBack = () => screens.show("characters")
     ))
     screens.register("dice-roller", diceScreen)
@@ -146,6 +151,7 @@ object GameApp:
       campaignCatalog: CampaignCatalog = new InMemoryCampaignCatalog,
       characterCatalog: CharacterCatalog = new InMemoryCharacterCatalog,
       characterSheetStore: CharacterSheetStore = new InMemoryCharacterSheetStore,
-      diceRoller: DiceRoller = new SecureDiceRoller()
+      diceRoller: DiceRoller = new SecureDiceRoller(),
+      diceRollHistory: DiceRollHistory = new InMemoryDiceRollHistory
   ): GameApp =
-    new GameApp(new ScreenManager, ScreenFactory.default, initialPlayer, onPlayerConfigured, campaignCatalog, characterCatalog, characterSheetStore, diceRoller)
+    new GameApp(new ScreenManager, ScreenFactory.default, initialPlayer, onPlayerConfigured, campaignCatalog, characterCatalog, characterSheetStore, diceRoller, diceRollHistory)

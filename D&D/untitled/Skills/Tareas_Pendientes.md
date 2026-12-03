@@ -3,7 +3,7 @@
 Registro operativo del plan de sprints. La fuente de alcance es [Plan_Sprints_Dungeon_Dragons_Online.txt](../Plan_Sprints_Dungeon_Dragons_Online.txt). Las tareas comienzan pendientes; solo se marcan `[x]` tras verificarlas contra el código con la skill [seguimiento-tareas](seguimiento-tareas/SKILL.md).
 
 Última revisión: 2026-12-03
-Resumen: Sprint 1: 7/7 tareas implementadas; Sprint 2: 7/7 tareas implementadas; Sprint 3: 8/8 tareas implementadas; Sprint 4: 5/6 tareas implementadas. `sbt compile` sigue bloqueado al reemplazar el compiler bridge; se verifica con el compilador Scala directamente.
+Resumen: Sprint 1: 7/7 tareas implementadas; Sprint 2: 7/7 tareas implementadas; Sprint 3: 8/8 tareas implementadas; Sprint 4: 6/6 tareas implementadas. `sbt compile` sigue bloqueado al reemplazar el compiler bridge; se verifica con el compilador Scala directamente.
 
 ## Sprint 1 — Estructura inicial y configuración del jugador
 
@@ -119,7 +119,7 @@ Implementar el sistema de tiradas de dados para utilizar durante las partidas.
 - [x] Permitir seleccionar la cantidad de dados.
 - [x] Implementar el cálculo de resultados.
 - [x] Mostrar los resultados en pantalla.
-- [ ] Incorporar un historial de tiradas.
+- [x] Incorporar un historial de tiradas.
 
 ### Resultado esperado
 
@@ -127,13 +127,19 @@ Los jugadores pueden realizar tiradas de dados y consultar sus resultados.
 
 ### Criterios de finalización
 
-- [ ] Se pueden lanzar diferentes tipos de dados.
-- [ ] Se puede seleccionar la cantidad.
-- [ ] Los resultados están dentro de los rangos correspondientes.
-- [ ] El resultado se muestra inmediatamente.
-- [ ] El historial conserva las tiradas realizadas durante la sesión.
+- [x] Se pueden lanzar diferentes tipos de dados.
+- [x] Se puede seleccionar la cantidad.
+- [x] Los resultados están dentro de los rangos correspondientes.
+- [x] El resultado se muestra inmediatamente.
+- [x] El historial conserva las tiradas realizadas durante la sesión.
 
 ## Notas de verificación
+
+**Implementación del Sprint 4 — historial de tiradas (2026-12-03):**
+
+- `DiceRollHistory` abstrae el registro; `InMemoryDiceRollHistory` conserva tiradas en orden inverso durante la sesión. `DiceRollerPanel` muestra hora, notación, valores y total, y refresca el historial después de cada lanzamiento. `GameApp` comparte el historial entre aperturas de la pantalla.
+- Skills aplicadas: SOLID (historial detrás de una interfaz), Clean Code (registro y presentación separados), MVC/MVVM (la pantalla consume una consulta de historial), Sistema de funcionamiento (los resultados se registran y sobreviven navegación dentro de sesión) y Seguimiento de tareas (criterios del Sprint cotejados contra tipos, límites, pantalla e historial).
+- Verificación: compilación directa de todas las fuentes con Scala 3.8.4; `sbt compile` permanece bloqueado antes de fuentes por el compiler bridge. No se ejecutaron pruebas. Sin recursos gráficos externos.
 
 **Implementación del Sprint 4 — visualización de resultados (2026-12-03):**
 

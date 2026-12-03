@@ -3,11 +3,14 @@ package dndonline.ui.grafica
 import dndonline.model.{DiceRoll, DieType}
 import java.awt.{BorderLayout, Color, Font, Graphics, Graphics2D, GridLayout}
 import java.awt.image.BufferedImage
-import javax.swing.{JComboBox, JLabel, JOptionPane, JPanel, JSpinner, SwingConstants, SpinnerNumberModel}
+import javax.swing.{DefaultListModel, JComboBox, JLabel, JList, JOptionPane, JPanel, JScrollPane, JSpinner, SwingConstants, SpinnerNumberModel}
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
 
 final class DiceRollerPanel(
     background: BufferedImage,
     onRoll: (DieType, Int) => Either[String, DiceRoll],
+    loadHistory: () => Seq[DiceRoll],
     onBack: () => Unit
 ) extends JPanel(new BorderLayout(0, 24)):
   setOpaque(false)
@@ -31,6 +34,17 @@ final class DiceRollerPanel(
 
   private val status = createLabel("Selecciona los dados para lanzar.")
   status.setHorizontalAlignment(SwingConstants.CENTER)
+  private val historyTitle = createLabel("Historial de la sesión")
+  historyTitle.setFont(historyTitle.getFont.deriveFont(Font.BOLD, 17f))
+  private val historyModel = new DefaultListModel[String]()
+  private val historyList = new JList[String](historyModel)
+  historyList.setVisibleRowCount(6)
+  historyList.setFont(historyList.getFont.deriveFont(16f))
+  private val historyPanel = new JPanel(new BorderLayout(0, 6))
+  historyPanel.setOpaque(false)
+  historyPanel.add(historyTitle, BorderLayout.NORTH)
+  historyPanel.add(new JScrollPane(historyList), BorderLayout.CENTER)
+  refreshHistory()
   private val rollButton = ButtonStyler.create("Lanzar", true, 220, 56, 18f)
   rollButton.addActionListener(_ => rollDice())
   private val backButton = ButtonStyler.create("Volver a personajes", true, 230, 54, 17f)
@@ -40,6 +54,7 @@ final class DiceRollerPanel(
   center.setOpaque(false)
   center.add(controls, BorderLayout.NORTH)
   center.add(status, BorderLayout.CENTER)
+  center.add(historyPanel, BorderLayout.SOUTH)
   private val footer = new JPanel()
   footer.setOpaque(false)
   footer.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 20, 26, 20))
@@ -57,7 +72,15 @@ final class DiceRollerPanel(
       case Right(roll) =>
         val individualResults = roll.results.mkString(" + ")
         status.setText(s"<html><div style='text-align:center'>${roll.notation}<br/>$individualResults<br/><b>Total: ${roll.total}</b></div></html>")
+        refreshHistory()
       case Left(message) => JOptionPane.showMessageDialog(this, message, "No se pudo lanzar", JOptionPane.ERROR_MESSAGE)
+
+  private def refreshHistory(): Unit =
+    historyModel.clear()
+    loadHistory().foreach { roll =>
+      val time = DateTimeFormatter.ofPattern("HH:mm:ss").format(roll.rolledAt.atZone(ZoneId.systemDefault()))
+      historyModel.addElement(s"$time — ${roll.notation}: ${roll.results.mkString(" + ")} = ${roll.total}")
+    }
 
   private def createLabel(text: String): JLabel =
     val label = new JLabel(text)
