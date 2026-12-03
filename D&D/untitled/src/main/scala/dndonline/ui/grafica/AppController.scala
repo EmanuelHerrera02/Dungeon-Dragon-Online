@@ -1,6 +1,5 @@
 package dndonline.ui.grafica
 
-import dndonline.model.LocalGame
 import javax.swing.{JFrame, JOptionPane}
 
 trait AppController:
@@ -10,14 +9,11 @@ trait AppController:
   def exit(): Unit
 
 final class DefaultAppController(frame: JFrame, screens: ScreenManager) extends AppController:
-  private var currentGame: Option[LocalGame] = None
-
   override def start(): Unit =
     screens.show("menu")
 
   override def newGame(): Unit =
-    currentGame = Some(LocalGame.initial())
-    screens.show("game")
+    screens.show("campaigns")
 
   override def loadGame(): Unit =
     JOptionPane.showMessageDialog(

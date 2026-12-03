@@ -36,6 +36,15 @@
 - Seguimiento de tareas: cuarta tarea marcada completa; la persistencia se confirma con la última tarea.
 - Verificación: inspección estática y `git diff --check`; no se ejecutaron pruebas.
 
+### Sprint 2 — pantalla de campañas (2026-12-02)
+
+- SOLID: `CampaignListPanel` tiene responsabilidad de presentación; `CampaignListScreenFactory` separa la creación de esta vista.
+- Clean Code: panel enfocado en mostrar lista/estado vacío y navegación de regreso.
+- MVC/MVVM: el panel delega la acción de volver; `AppController` cambia de pantalla.
+- Sistema de funcionamiento: menú “Nueva partida” conduce a campañas; volver retorna al menú.
+- Seguimiento de tareas: pantalla disponible implementada; selección de una campaña sigue pendiente.
+- Verificación: inspección estática y `git diff --check`; no se ejecutaron pruebas.
+
 ## Registro de Sprint 2 en tareas pendientes — 2026-12-02
 
 - Seguimiento de tareas: se comparó el bloque Sprint 2 del plan TXT y se incorporaron objetivo, prioridad, duración, siete tareas, resultado esperado y cinco criterios, todos pendientes.

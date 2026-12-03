@@ -53,7 +53,7 @@ Implementar la estructura lógica del sistema y permitir crear y administrar cam
 - [x] Establecer las relaciones entre las entidades.
 - [x] Implementar la creación de campañas.
 - [x] Registrar al creador como Master inicial.
-- [ ] Crear una pantalla para visualizar las campañas disponibles.
+- [x] Crear una pantalla para visualizar las campañas disponibles.
 - [ ] Implementar la selección de una campaña.
 - [ ] Establecer una estructura independiente para cada campaña.
 
@@ -94,6 +94,12 @@ Un jugador puede crear campañas, visualizarlas y seleccionar una para ingresar.
 - `Campaign.draft` registra al creador como Master y como participante; el modelo valida que tanto creador como Master pertenezcan a la campaña.
 - Skills aplicadas: SOLID (regla en entidad del dominio), Clean Code (invariante explícita), MVC/MVVM (regla independiente de UI), Sistema de funcionamiento (creador obtiene autoridad inicial) y Seguimiento de tareas (cuarta tarea contrastada con el modelo).
 - Verificación: revisión estática y `git diff --check`; persistencia de la asignación se verificará al terminar el almacén por campaña.
+
+**Implementación del Sprint 2 — pantalla de campañas (2026-12-02):**
+
+- `CampaignListPanel` presenta las campañas y un estado vacío; `ScreenFactory` la construye y la opción Nueva partida abre esa pantalla desde el menú.
+- Skills aplicadas: SOLID (pantalla encapsulada y fábrica segregada), Clean Code (vista enfocada en listar), MVC/MVVM (la navegación retorna al controlador), Sistema de funcionamiento (nueva ruta menú → campañas → menú) y Seguimiento de tareas (pantalla de visualización implementada).
+- Verificación: revisión estática y `git diff --check`; la selección y refresco tras crear campaña corresponden a las tareas siguientes.
 
 **Revisión inicial previa a implementación (2026-12-02):**
 

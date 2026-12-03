@@ -1,6 +1,7 @@
 package dndonline.ui.grafica
 
 import javax.swing.JPanel
+import dndonline.model.Campaign
 
 trait StartScreenFactory:
   def createStartScreen(onEnter: () => Unit): ScreenView
@@ -11,7 +12,10 @@ trait MenuScreenFactory:
 trait GameScreenFactory:
   def createGameScreen(onMainMenu: () => Unit, onExit: () => Unit): ScreenView
 
-trait ScreenFactory extends StartScreenFactory, MenuScreenFactory, GameScreenFactory
+trait CampaignListScreenFactory:
+  def createCampaignListScreen(campaigns: Seq[Campaign], onBack: () => Unit): ScreenView
+
+trait ScreenFactory extends StartScreenFactory, MenuScreenFactory, GameScreenFactory, CampaignListScreenFactory
 
 object ScreenFactory:
   def default: ScreenFactory = DefaultScreenFactory
@@ -46,5 +50,12 @@ private object DefaultScreenFactory extends ScreenFactory:
       onExit = () => onExit()
     )
     ScreenView(panel)
+
+  override def createCampaignListScreen(campaigns: Seq[Campaign], onBack: () => Unit): ScreenView =
+    ScreenView(new CampaignListPanel(
+      background = Assets.screenBackground(Assets.ScreenBackground.Menu),
+      campaigns = campaigns,
+      onBack = onBack
+    ))
 
 final case class ScreenView(root: JPanel)

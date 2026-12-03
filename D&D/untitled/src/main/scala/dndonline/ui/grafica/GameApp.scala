@@ -2,12 +2,14 @@ package dndonline.ui.grafica
 
 import java.awt.Dimension
 import javax.swing.{JFrame, WindowConstants}
+import dndonline.repository.{CampaignCatalog, InMemoryCampaignCatalog}
 
 final class GameApp(
     screens: ScreenManager,
     factory: ScreenFactory,
     initialPlayerName: Option[String] = None,
-    onPlayerConfigured: String => Either[String, Unit] = _ => Right(())
+    onPlayerConfigured: String => Either[String, Unit] = _ => Right(()),
+    campaignCatalog: CampaignCatalog = new InMemoryCampaignCatalog
 ):
   private val frame = new JFrame("D&D Online")
   private val controller: AppController = DefaultAppController(frame, screens)
@@ -29,6 +31,10 @@ final class GameApp(
         screens.show("start")
       }
   ))
+  private val campaignListScreen = factory.createCampaignListScreen(
+    campaigns = campaignCatalog.list(),
+    onBack = () => controller.start()
+  )
 
   def show(): Unit =
     frame.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE)
@@ -40,6 +46,7 @@ final class GameApp(
     screens.register("menu", menuScreen)
     screens.register("game", gameScreen)
     screens.register("setup", setupScreen)
+    screens.register("campaigns", campaignListScreen)
     frame.setContentPane(screens.root)
     frame.setTitle(initialPlayerName.fold("D&D Online")(name => s"D&D Online — $name"))
     screens.show(if initialPlayerName.isDefined then "start" else "setup")
@@ -48,6 +55,7 @@ final class GameApp(
 object GameApp:
   def apply(
       initialPlayerName: Option[String] = None,
-      onPlayerConfigured: String => Either[String, Unit] = _ => Right(())
+      onPlayerConfigured: String => Either[String, Unit] = _ => Right(()),
+      campaignCatalog: CampaignCatalog = new InMemoryCampaignCatalog
   ): GameApp =
-    new GameApp(new ScreenManager, ScreenFactory.default, initialPlayerName, onPlayerConfigured)
+    new GameApp(new ScreenManager, ScreenFactory.default, initialPlayerName, onPlayerConfigured, campaignCatalog)
