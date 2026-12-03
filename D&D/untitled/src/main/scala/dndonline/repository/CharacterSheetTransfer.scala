@@ -6,7 +6,7 @@ import scala.util.Using
 import scala.util.control.NonFatal
 import org.apache.pdfbox.pdmodel.PDDocument
 import org.apache.pdfbox.pdmodel.interactive.annotation.PDAnnotationWidget
-import org.apache.pdfbox.pdmodel.interactive.form.{PDAcroForm, PDTextField}
+import org.apache.pdfbox.pdmodel.interactive.form.{PDAcroForm, PDField, PDTextField}
 
 object CharacterSheetTransfer:
   private val requiredFields = Set(
@@ -92,9 +92,9 @@ object CharacterSheetTransfer:
       case _: AtomicMoveNotSupportedException => Files.move(source, target, StandardCopyOption.REPLACE_EXISTING)
 
   private def requireEditableForm(document: PDDocument): PDAcroForm =
-    val form = Option(document.getDocumentCatalog.getAcroForm)
-      .getOrElse(throw new IllegalArgumentException("El PDF no contiene un formulario editable"))
-    val fields = form.getFieldTree.asScala.toVector
+    val form: PDAcroForm = document.getDocumentCatalog.getAcroForm
+    if form == null then throw new IllegalArgumentException("El PDF no contiene un formulario editable")
+    val fields: Vector[PDField] = form.getFieldTree.iterator().asScala.toVector
     val names = fields.map(_.getFullyQualifiedName).toSet
     val missingFields = requiredFields.filter(name => !names.contains(name) && !names.exists(_.trim == name))
     require(missingFields.isEmpty, s"El PDF no coincide con la plantilla de personaje; faltan: ${missingFields.toSeq.sorted.mkString(", ")}")
@@ -111,7 +111,7 @@ object CharacterSheetTransfer:
 
   private def findField(form: PDAcroForm, requestedName: String) =
     Option(form.getField(requestedName)).orElse {
-      val matches = form.getFieldTree.asScala.filter(_.getFullyQualifiedName.trim == requestedName.trim).toVector
+      val matches = form.getFieldTree.iterator().asScala.filter(_.getFullyQualifiedName.trim == requestedName.trim).toVector
       require(matches.size <= 1, s"El nombre del campo '$requestedName' no es único en la plantilla")
       matches.headOption
     }.getOrElse(throw new IllegalArgumentException(s"No existe el campo editable '$requestedName' en la plantilla"))
