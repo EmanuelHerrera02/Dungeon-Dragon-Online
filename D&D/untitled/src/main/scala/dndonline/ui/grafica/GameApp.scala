@@ -3,7 +3,8 @@ package dndonline.ui.grafica
 import java.awt.Dimension
 import javax.swing.{JFrame, WindowConstants}
 import dndonline.model.{Campaign, Player, PlayerProfile}
-import dndonline.repository.{CampaignCatalog, CharacterCatalog, CharacterSheetStore, InMemoryCampaignCatalog, InMemoryCharacterCatalog, InMemoryCharacterSheetStore}
+import dndonline.repository.{CampaignCatalog, CharacterCatalog, CharacterSheetStore, CharacterSheetTransfer, InMemoryCampaignCatalog, InMemoryCharacterCatalog, InMemoryCharacterSheetStore}
+import java.nio.file.Path
 import scala.util.control.NonFatal
 
 final class GameApp(
@@ -76,6 +77,8 @@ final class GameApp(
       character = character,
       initialSheet = characterSheetStore.load(character),
       onSaveSheet = saveCharacterSheet,
+      onExportSheet = path => exportCharacterSheet(character, path),
+      onImportSheet = path => importCharacterSheet(character, path),
       onBack = () => screens.show("characters")
     ))
     screens.register("character-sheet", sheetScreen)
@@ -87,6 +90,18 @@ final class GameApp(
       Right(())
     catch
       case NonFatal(error) => Left(Option(error.getMessage).getOrElse("No se pudo guardar la hoja."))
+
+  private def exportCharacterSheet(character: dndonline.model.Character, target: Path): Either[String, Unit] =
+    try
+      CharacterSheetTransfer.export(characterSheetStore.load(character), target)
+      Right(())
+    catch
+      case NonFatal(error) => Left(Option(error.getMessage).getOrElse("No se pudo exportar la hoja."))
+
+  private def importCharacterSheet(character: dndonline.model.Character, source: Path): Either[String, dndonline.model.CharacterSheet] =
+    try Right(CharacterSheetTransfer.importFor(character, source))
+    catch
+      case NonFatal(error) => Left(Option(error.getMessage).getOrElse("No se pudo importar la hoja."))
 
   private def createCharacter(name: String, campaign: Campaign, player: Player): Either[String, dndonline.model.Character] =
     try Right(characterCatalog.create(name, campaign, player))

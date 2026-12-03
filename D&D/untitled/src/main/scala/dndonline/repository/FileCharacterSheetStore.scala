@@ -1,6 +1,6 @@
 package dndonline.repository
 
-import dndonline.model.{AbilityScores, Character, CharacterSheet, PlayerDataDirectories}
+import dndonline.model.{Character, CharacterSheet, PlayerDataDirectories}
 import java.nio.file.{Files, Path, StandardOpenOption}
 import java.util.Properties
 import java.util.UUID
@@ -24,57 +24,17 @@ final class FileCharacterSheetStore(directories: PlayerDataDirectories) extends 
   override def save(sheet: CharacterSheet): Unit =
     val sheetFile = fileFor(sheet.campaignId, sheet.characterId)
     Files.createDirectories(sheetFile.getParent)
-    val properties = new Properties()
-    properties.setProperty("characterId", sheet.characterId)
-    properties.setProperty("campaignId", sheet.campaignId)
-    properties.setProperty("ancestry", sheet.ancestry)
-    properties.setProperty("characterClass", sheet.characterClass)
-    properties.setProperty("level", sheet.level.toString)
-    properties.setProperty("background", sheet.background)
-    properties.setProperty("appearance", sheet.appearance)
-    properties.setProperty("personality", sheet.personality)
-    properties.setProperty("strength", sheet.abilityScores.strength.toString)
-    properties.setProperty("dexterity", sheet.abilityScores.dexterity.toString)
-    properties.setProperty("constitution", sheet.abilityScores.constitution.toString)
-    properties.setProperty("intelligence", sheet.abilityScores.intelligence.toString)
-    properties.setProperty("wisdom", sheet.abilityScores.wisdom.toString)
-    properties.setProperty("charisma", sheet.abilityScores.charisma.toString)
-    properties.setProperty("currentHitPoints", sheet.currentHitPoints.toString)
-    properties.setProperty("maximumHitPoints", sheet.maximumHitPoints.toString)
-    properties.setProperty("armorClass", sheet.armorClass.toString)
-    properties.setProperty("speed", sheet.speed.toString)
     Using.resource(Files.newOutputStream(
       sheetFile,
       StandardOpenOption.CREATE,
       StandardOpenOption.TRUNCATE_EXISTING,
       StandardOpenOption.WRITE
-    ))(properties.store(_, "D&D Online character sheet"))
+    ))(CharacterSheetCodec.toProperties(sheet).store(_, "D&D Online character sheet"))
 
   private def read(sheetFile: Path): CharacterSheet =
     val properties = new Properties()
     Using.resource(Files.newInputStream(sheetFile))(properties.load)
-    CharacterSheet(
-      characterId = properties.getProperty("characterId"),
-      campaignId = properties.getProperty("campaignId"),
-      ancestry = properties.getProperty("ancestry", ""),
-      characterClass = properties.getProperty("characterClass", ""),
-      level = properties.getProperty("level").toInt,
-      background = properties.getProperty("background", ""),
-      appearance = properties.getProperty("appearance", ""),
-      personality = properties.getProperty("personality", ""),
-      abilityScores = AbilityScores(
-        properties.getProperty("strength").toInt,
-        properties.getProperty("dexterity").toInt,
-        properties.getProperty("constitution").toInt,
-        properties.getProperty("intelligence").toInt,
-        properties.getProperty("wisdom").toInt,
-        properties.getProperty("charisma").toInt
-      ),
-      currentHitPoints = properties.getProperty("currentHitPoints").toInt,
-      maximumHitPoints = properties.getProperty("maximumHitPoints").toInt,
-      armorClass = properties.getProperty("armorClass").toInt,
-      speed = properties.getProperty("speed").toInt
-    )
+    CharacterSheetCodec.fromProperties(properties)
 
   private def fileFor(character: Character): Path =
     fileFor(character.campaignId, character.id)

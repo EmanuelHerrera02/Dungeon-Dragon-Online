@@ -3,13 +3,17 @@ package dndonline.ui.grafica
 import dndonline.model.{Character, CharacterSheet}
 import java.awt.{BorderLayout, Color, Font, Graphics, Graphics2D, GridLayout}
 import java.awt.image.BufferedImage
-import javax.swing.{JLabel, JPanel, JScrollPane, SwingConstants}
+import java.nio.file.Path
+import javax.swing.{JFileChooser, JLabel, JPanel, JScrollPane, SwingConstants}
+import javax.swing.filechooser.FileNameExtensionFilter
 
 final class CharacterSheetPanel(
     background: BufferedImage,
     character: Character,
     initialSheet: CharacterSheet,
     onSaveSheet: CharacterSheet => Either[String, Unit],
+    onExportSheet: Path => Either[String, Unit],
+    onImportSheet: Path => Either[String, CharacterSheet],
     onBack: () => Unit
 ) extends JPanel(new BorderLayout(0, 20)):
   setOpaque(false)
@@ -26,11 +30,17 @@ final class CharacterSheetPanel(
 
   private val editButton = ButtonStyler.create("Editar hoja", true, 200, 54, 17f)
   editButton.addActionListener(_ => editSheet())
+  private val exportButton = ButtonStyler.create("Exportar", true, 170, 54, 17f)
+  exportButton.addActionListener(_ => exportSheet())
+  private val importButton = ButtonStyler.create("Importar", true, 170, 54, 17f)
+  importButton.addActionListener(_ => importSheet())
   private val backButton = ButtonStyler.create("Volver a personajes", true, 230, 54, 17f)
   backButton.addActionListener(_ => onBack())
   private val footer = new JPanel()
   footer.setOpaque(false)
   footer.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 20, 24, 20))
+  footer.add(importButton)
+  footer.add(exportButton)
   footer.add(editButton)
   footer.add(backButton)
 
@@ -82,6 +92,36 @@ final class CharacterSheetPanel(
 
   private def showError(message: String): Unit =
     javax.swing.JOptionPane.showMessageDialog(this, message, "No se pudo guardar la hoja", javax.swing.JOptionPane.ERROR_MESSAGE)
+
+  private def exportSheet(): Unit =
+    val chooser = sheetFileChooser()
+    chooser.setDialogTitle("Exportar hoja de personaje")
+    chooser.setSelectedFile(new java.io.File(s"${character.name}.ddsheet"))
+    if chooser.showSaveDialog(this) == JFileChooser.APPROVE_OPTION then
+      val selectedPath = chooser.getSelectedFile.toPath
+      val target = if selectedPath.toString.toLowerCase.endsWith(".ddsheet") then selectedPath else Path.of(s"${selectedPath}.ddsheet")
+      onExportSheet(target) match
+        case Left(message) => showError(message)
+        case Right(_) => javax.swing.JOptionPane.showMessageDialog(this, "Hoja exportada correctamente.")
+
+  private def importSheet(): Unit =
+    val chooser = sheetFileChooser()
+    chooser.setDialogTitle("Importar hoja de personaje")
+    if chooser.showOpenDialog(this) == JFileChooser.APPROVE_OPTION then
+      onImportSheet(chooser.getSelectedFile.toPath) match
+        case Left(message) => showError(message)
+        case Right(importedSheet) =>
+          onSaveSheet(importedSheet) match
+            case Left(message) => showError(message)
+            case Right(_) =>
+              currentSheet = importedSheet
+              renderDetails()
+              javax.swing.JOptionPane.showMessageDialog(this, "Hoja importada correctamente.")
+
+  private def sheetFileChooser(): JFileChooser =
+    val chooser = new JFileChooser()
+    chooser.setFileFilter(new FileNameExtensionFilter("Hoja de personaje (*.ddsheet)", "ddsheet"))
+    chooser
 
   private def addSection(label: String, value: String): Unit =
     val heading = new JLabel(label)

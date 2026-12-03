@@ -3,7 +3,7 @@
 Registro operativo del plan de sprints. La fuente de alcance es [Plan_Sprints_Dungeon_Dragons_Online.txt](../Plan_Sprints_Dungeon_Dragons_Online.txt). Las tareas comienzan pendientes; solo se marcan `[x]` tras verificarlas contra el código con la skill [seguimiento-tareas](seguimiento-tareas/SKILL.md).
 
 Última revisión: 2026-12-03
-Resumen: Sprint 1: 7/7 tareas implementadas; Sprint 2: 7/7 tareas implementadas; Sprint 3: 7/8 tareas implementadas. Sigue pendiente comprobar el arranque ejecutable del proyecto por el bloqueo de compilación en el entorno.
+Resumen: Sprint 1: 7/7 tareas implementadas; Sprint 2: 7/7 tareas implementadas; Sprint 3: 8/8 tareas implementadas. La verificación final de compilación está pendiente por el bloqueo del compiler bridge en el entorno.
 
 ## Sprint 1 — Estructura inicial y configuración del jugador
 
@@ -88,7 +88,7 @@ Desarrollar el sistema de personajes y su correspondiente hoja de personaje.
 - [x] Asociar cada personaje a una campaña.
 - [x] Permitir que un jugador tenga diferentes personajes en distintas campañas.
 - [x] Implementar la edición de personajes.
-- [ ] Incorporar la importación y exportación de personajes.
+- [x] Incorporar la importación y exportación de personajes.
 
 ### Resultado esperado
 
@@ -103,6 +103,12 @@ Los jugadores pueden crear personajes y administrar sus características dentro 
 - [ ] Se pueden exportar e importar hojas de personaje según las reglas de la campaña.
 
 ## Notas de verificación
+
+**Implementación del Sprint 3 — importación y exportación de hojas (2026-12-03):**
+
+- `CharacterSheetCodec` define el formato versionado `.ddsheet`; `CharacterSheetTransfer` importa y exporta archivos. La vista ofrece ambas acciones y `GameApp` gestiona los errores. Al importar se conservan el personaje y la campaña activos, y los datos pasan por las mismas invariantes del modelo antes de persistir.
+- Skills aplicadas: SOLID (transferencia separada de almacenamiento local y UI), Clean Code (codec centraliza la estructura para evitar duplicación), MVC/MVVM (la vista delega operaciones), Sistema de funcionamiento (selector de archivos → codec → validación → almacenamiento) y Seguimiento de tareas (tarea y criterio de formato contrastados).
+- Verificación: `git diff --check` y revisión estática; `sbt --batch compile` no alcanzó la compilación porque sbt recibió `AccessDeniedException` al reemplazar `scala3-sbt-bridge-3.8.4.jar` bajo `target`. No se ejecutaron pruebas. No requiere recursos gráficos externos.
 
 **Implementación del Sprint 3 — edición de personajes (2026-12-03):**
 

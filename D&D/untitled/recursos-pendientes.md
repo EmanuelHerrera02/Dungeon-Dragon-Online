@@ -9,5 +9,6 @@ Registro de recursos visuales externos necesarios para el Sprint 3.
 | Sprint 3, tarea 3 — atributos y características | Ninguno requerido | No aplica | Los valores se presentan como etiquetas Swing con el estilo ya existente. |
 | Sprint 3, tarea 4 — cálculos automáticos | Ninguno requerido | No aplica | Los modificadores y valores derivados se muestran como texto en la hoja. |
 | Sprint 3, tarea 7 — edición de personajes | Ninguno requerido | No aplica | El editor utiliza campos y controles numéricos Swing; no requiere arte externo. |
+| Sprint 3, tarea 8 — importar y exportar | Ninguno requerido | No aplica | El formato `.ddsheet` es un archivo de datos; las acciones usan el selector estándar de archivos. |
 
 Las pantallas y controles construidos con Swing no se consideran recursos gráficos externos. Se agregará una entrada cuando una tarea requiera una ilustración, icono, textura u otro archivo visual que no esté disponible en el proyecto.
