@@ -3,7 +3,7 @@ package dndonline.ui.grafica
 import java.awt.Dimension
 import javax.swing.{JFrame, WindowConstants}
 import dndonline.model.{Campaign, Player, PlayerProfile}
-import dndonline.repository.{CampaignCatalog, CharacterCatalog, InMemoryCampaignCatalog, InMemoryCharacterCatalog}
+import dndonline.repository.{CampaignCatalog, CharacterCatalog, CharacterSheetStore, InMemoryCampaignCatalog, InMemoryCharacterCatalog, InMemoryCharacterSheetStore}
 import scala.util.control.NonFatal
 
 final class GameApp(
@@ -12,7 +12,8 @@ final class GameApp(
     initialPlayer: Option[Player] = None,
     onPlayerConfigured: String => Either[String, Player] = name => Right(Player.fromProfile(PlayerProfile(name))),
     campaignCatalog: CampaignCatalog = new InMemoryCampaignCatalog,
-    characterCatalog: CharacterCatalog = new InMemoryCharacterCatalog
+    characterCatalog: CharacterCatalog = new InMemoryCharacterCatalog,
+    characterSheetStore: CharacterSheetStore = new InMemoryCharacterSheetStore
 ):
   private val frame = new JFrame("D&D Online")
   private val controller: AppController = DefaultAppController(frame, screens)
@@ -62,11 +63,22 @@ final class GameApp(
           player = player,
           characters = characterCatalog.list(campaign),
           onCreateCharacter = name => createCharacter(name, campaign, player),
+          onSelectCharacter = openCharacterSheet,
           onBack = () => screens.show("campaigns")
         ))
         screens.register("characters", characterScreen)
         frame.setTitle(s"D&D Online — ${campaign.name}")
         screens.show("characters")
+
+  private def openCharacterSheet(character: dndonline.model.Character): Unit =
+    val sheetScreen = ScreenView(new CharacterSheetPanel(
+      background = Assets.screenBackground(Assets.ScreenBackground.Menu),
+      character = character,
+      sheet = characterSheetStore.load(character),
+      onBack = () => screens.show("characters")
+    ))
+    screens.register("character-sheet", sheetScreen)
+    screens.show("character-sheet")
 
   private def createCharacter(name: String, campaign: Campaign, player: Player): Either[String, dndonline.model.Character] =
     try Right(characterCatalog.create(name, campaign, player))
@@ -94,6 +106,7 @@ object GameApp:
       initialPlayer: Option[Player] = None,
       onPlayerConfigured: String => Either[String, Player] = name => Right(Player.fromProfile(PlayerProfile(name))),
       campaignCatalog: CampaignCatalog = new InMemoryCampaignCatalog,
-      characterCatalog: CharacterCatalog = new InMemoryCharacterCatalog
+      characterCatalog: CharacterCatalog = new InMemoryCharacterCatalog,
+      characterSheetStore: CharacterSheetStore = new InMemoryCharacterSheetStore
   ): GameApp =
-    new GameApp(new ScreenManager, ScreenFactory.default, initialPlayer, onPlayerConfigured, campaignCatalog, characterCatalog)
+    new GameApp(new ScreenManager, ScreenFactory.default, initialPlayer, onPlayerConfigured, campaignCatalog, characterCatalog, characterSheetStore)

@@ -12,6 +12,7 @@ final class CharacterListPanel(
     player: Player,
     characters: Seq[Character],
     onCreateCharacter: String => Either[String, Character],
+    onSelectCharacter: Character => Unit,
     onBack: () => Unit
 ) extends JPanel(new BorderLayout(0, 24)):
   setOpaque(false)
@@ -28,6 +29,14 @@ final class CharacterListPanel(
   characterList.setFont(characterList.getFont.deriveFont(20f))
   characterList.setVisibleRowCount(8)
   characterList.setFixedCellHeight(48)
+  private val selectButton = ButtonStyler.create("Ver hoja", true, 200, 54, 17f)
+  selectButton.setEnabled(false)
+  selectButton.addActionListener(_ => selectCurrentCharacter())
+  characterList.addListSelectionListener(_ => selectButton.setEnabled(characterList.getSelectedIndex >= 0))
+  characterList.addMouseListener(new java.awt.event.MouseAdapter:
+    override def mouseClicked(event: java.awt.event.MouseEvent): Unit =
+      if event.getClickCount == 2 then selectCurrentCharacter()
+  )
 
   private val emptyMessage = new JLabel("Todavía no hay personajes en esta campaña.", SwingConstants.CENTER)
   emptyMessage.setForeground(Color.WHITE)
@@ -46,6 +55,7 @@ final class CharacterListPanel(
   footer.setOpaque(false)
   footer.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 20, 26, 20))
   footer.add(createButton)
+  footer.add(selectButton)
   footer.add(backButton)
 
   add(title, BorderLayout.NORTH)
@@ -72,6 +82,11 @@ final class CharacterListPanel(
     else contents.add(scrollPane, BorderLayout.CENTER)
     contents.revalidate()
     contents.repaint()
+
+  private def selectCurrentCharacter(): Unit =
+    val index = characterList.getSelectedIndex
+    if index >= 0 && index < visibleCharacters.size then
+      onSelectCharacter(visibleCharacters(index))
 
   override protected def paintComponent(graphics: Graphics): Unit =
     super.paintComponent(graphics)

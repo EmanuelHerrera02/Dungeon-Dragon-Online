@@ -3,7 +3,7 @@
 Registro operativo del plan de sprints. La fuente de alcance es [Plan_Sprints_Dungeon_Dragons_Online.txt](../Plan_Sprints_Dungeon_Dragons_Online.txt). Las tareas comienzan pendientes; solo se marcan `[x]` tras verificarlas contra el código con la skill [seguimiento-tareas](seguimiento-tareas/SKILL.md).
 
 Última revisión: 2026-12-03
-Resumen: Sprint 1: 7/7 tareas implementadas; Sprint 2: 7/7 tareas implementadas; Sprint 3: 1/8 tareas implementadas. Sigue pendiente comprobar el arranque ejecutable del proyecto por el bloqueo de compilación en el entorno.
+Resumen: Sprint 1: 7/7 tareas implementadas; Sprint 2: 7/7 tareas implementadas; Sprint 3: 2/8 tareas implementadas. Sigue pendiente comprobar el arranque ejecutable del proyecto por el bloqueo de compilación en el entorno.
 
 ## Sprint 1 — Estructura inicial y configuración del jugador
 
@@ -82,7 +82,7 @@ Desarrollar el sistema de personajes y su correspondiente hoja de personaje.
 ### Tareas
 
 - [x] Implementar la creación de personajes.
-- [ ] Diseñar la estructura de la hoja de personaje.
+- [x] Diseñar la estructura de la hoja de personaje.
 - [ ] Incorporar atributos y características correspondientes.
 - [ ] Implementar los cálculos automáticos de la hoja.
 - [ ] Asociar cada personaje a una campaña.
@@ -103,6 +103,12 @@ Los jugadores pueden crear personajes y administrar sus características dentro 
 - [ ] Se pueden exportar e importar hojas de personaje según las reglas de la campaña.
 
 ## Notas de verificación
+
+**Implementación del Sprint 3 — estructura de la hoja de personaje (2026-12-03):**
+
+- `CharacterSheet` organiza identidad, atributos, descripción y estadísticas; `CharacterSheetStore` abstrae su almacenamiento y `FileCharacterSheetStore` persiste cada hoja junto a su personaje. `CharacterSheetPanel` presenta las secciones y se abre desde la lista de personajes.
+- Skills aplicadas: SOLID (modelo y almacenamiento separados, acceso mediante interfaz), Clean Code (secciones pequeñas y nombres del dominio), MVC/MVVM (vista separada de persistencia), Sistema de funcionamiento (flujo de campaña → personaje → hoja con carga y guardado) y Seguimiento de tareas (alcance y evidencia reflejados en el registro).
+- Verificación: `sbt --batch compile` completó correctamente; no se ejecutaron pruebas. La vista usa componentes y fondos existentes; no requiere recursos externos, registrado en `recursos-pendientes.md`.
 
 **Implementación del Sprint 3 — creación de personajes (2026-12-03):**
 
