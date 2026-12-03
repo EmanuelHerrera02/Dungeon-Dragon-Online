@@ -42,6 +42,7 @@ object CharacterSheetTransfer:
     val temporaryPdf = pdf.resolveSibling(s"${pdf.getFileName}.updating.pdf")
     Files.deleteIfExists(temporaryPdf)
     Using.resource(PDDocument.load(pdf.toFile)) { document =>
+      if document.isEncrypted then document.setAllSecurityToBeRemoved(true)
       val form = requireEditableForm(document)
       values.foreach { case (name, value) =>
         val field = findField(form, name)

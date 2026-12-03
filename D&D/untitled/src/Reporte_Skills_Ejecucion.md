@@ -751,3 +751,11 @@ Alcance: inspección estática del árbol completo, archivos Scala, build, recur
 - Revisión de estructura y dependencias por inspección de código; no se añadieron ni ejecutaron pruebas.
 - No se volvió a compilar para evitar recrear `target/` después de la limpieza. La última compilación directa registrada en el historial del proyecto había pasado antes de esta limpieza.
 - No se requirieron recursos gráficos nuevos; los recursos existentes se conservaron.
+
+## Corrección del guardado de hojas PDF (2026-12-03)
+
+- **Clean Code/SOLID:** el repositorio de transferencia ahora retira explícitamente la seguridad del documento cargado antes de guardarlo cuando PDFBox indica que está cifrado; la política se mantiene junto al flujo de escritura y no se mezcla con la UI.
+- **MVC/MVVM y sistema de funcionamiento:** el cambio queda en `CharacterSheetTransfer`; la creación de personajes continúa delegando la copia y edición de la hoja al store/repositorio. No cambia la navegación ni el modelo.
+- **PDF:** se conserva la plantilla original; el cambio aplica a las copias que la aplicación modifica para el personaje.
+- **Seguimiento de tareas:** no cambia el alcance del plan de sprints ni el estado de tareas.
+- **Verificación:** compilación directa de todas las fuentes con Scala 3.8.4 exitosa (100 clases). `sbt compile` aún falla antes de compilar fuentes por `AccessDeniedException` al reemplazar el compiler bridge. No se ejecutaron pruebas.
