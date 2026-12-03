@@ -45,6 +45,15 @@
 - Seguimiento de tareas: pantalla disponible implementada; selección de una campaña sigue pendiente.
 - Verificación: inspección estática y `git diff --check`; no se ejecutaron pruebas.
 
+### Sprint 2 — creación en pantalla y selección (2026-12-02)
+
+- SOLID: el catálogo gestiona campañas, el controlador navega y la vista envía eventos.
+- Clean Code: creación y selección tienen acciones/métodos separados.
+- MVC/MVVM: `CampaignListPanel` delega al catálogo y controlador por callbacks.
+- Sistema de funcionamiento: crear añade a la lista y seleccionar abre el área de juego; el perfil local provee al creador.
+- Seguimiento de tareas: la tarea de selección y su criterio están completos; persiste la tarea de almacenamiento separado.
+- Verificación: inspección estática y `git diff --check`; no se ejecutaron pruebas.
+
 ## Registro de Sprint 2 en tareas pendientes — 2026-12-02
 
 - Seguimiento de tareas: se comparó el bloque Sprint 2 del plan TXT y se incorporaron objetivo, prioridad, duración, siete tareas, resultado esperado y cinco criterios, todos pendientes.

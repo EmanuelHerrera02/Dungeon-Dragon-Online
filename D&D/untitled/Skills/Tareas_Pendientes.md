@@ -54,7 +54,7 @@ Implementar la estructura lógica del sistema y permitir crear y administrar cam
 - [x] Implementar la creación de campañas.
 - [x] Registrar al creador como Master inicial.
 - [x] Crear una pantalla para visualizar las campañas disponibles.
-- [ ] Implementar la selección de una campaña.
+- [x] Implementar la selección de una campaña.
 - [ ] Establecer una estructura independiente para cada campaña.
 
 ### Resultado esperado
@@ -67,7 +67,7 @@ Un jugador puede crear campañas, visualizarlas y seleccionar una para ingresar.
 - [x] Cada campaña tiene un identificador único.
 - [x] El creador queda registrado como Master.
 - [ ] Las campañas mantienen sus propios datos.
-- [ ] Se puede seleccionar una campaña existente.
+- [x] Se puede seleccionar una campaña existente.
 
 ## Notas de verificación
 
@@ -100,6 +100,12 @@ Un jugador puede crear campañas, visualizarlas y seleccionar una para ingresar.
 - `CampaignListPanel` presenta las campañas y un estado vacío; `ScreenFactory` la construye y la opción Nueva partida abre esa pantalla desde el menú.
 - Skills aplicadas: SOLID (pantalla encapsulada y fábrica segregada), Clean Code (vista enfocada en listar), MVC/MVVM (la navegación retorna al controlador), Sistema de funcionamiento (nueva ruta menú → campañas → menú) y Seguimiento de tareas (pantalla de visualización implementada).
 - Verificación: revisión estática y `git diff --check`; la selección y refresco tras crear campaña corresponden a las tareas siguientes.
+
+**Implementación del Sprint 2 — creación desde la pantalla y selección (2026-12-02):**
+
+- La pantalla permite crear y seleccionar campañas. El perfil local se convierte en entidad `Player`; la creación asocia al jugador y `AppController` abre la campaña elegida.
+- Skills aplicadas: SOLID (catálogo y controlador detrás de callbacks), Clean Code (acciones de creación/selección separadas), MVC/MVVM (la vista delega al catálogo/controlador), Sistema de funcionamiento (flujo menú → campañas → juego) y Seguimiento de tareas (selección y criterio de selección comprobados).
+- Verificación: inspección estática y `git diff --check`; los datos todavía son en memoria, a la espera del almacenamiento independiente del último trabajo.
 
 **Revisión inicial previa a implementación (2026-12-02):**
 

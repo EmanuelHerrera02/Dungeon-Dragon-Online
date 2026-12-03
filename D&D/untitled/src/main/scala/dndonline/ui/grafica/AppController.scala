@@ -1,10 +1,12 @@
 package dndonline.ui.grafica
 
 import javax.swing.{JFrame, JOptionPane}
+import dndonline.model.Campaign
 
 trait AppController:
   def start(): Unit
   def newGame(): Unit
+  def selectCampaign(campaign: Campaign): Unit
   def loadGame(): Unit
   def exit(): Unit
 
@@ -14,6 +16,10 @@ final class DefaultAppController(frame: JFrame, screens: ScreenManager) extends 
 
   override def newGame(): Unit =
     screens.show("campaigns")
+
+  override def selectCampaign(campaign: Campaign): Unit =
+    frame.setTitle(s"D&D Online — ${campaign.name}")
+    screens.show("game")
 
   override def loadGame(): Unit =
     JOptionPane.showMessageDialog(

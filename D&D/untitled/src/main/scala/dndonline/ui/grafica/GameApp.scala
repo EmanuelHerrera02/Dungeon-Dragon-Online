@@ -2,17 +2,19 @@ package dndonline.ui.grafica
 
 import java.awt.Dimension
 import javax.swing.{JFrame, WindowConstants}
+import dndonline.model.{Player, PlayerProfile}
 import dndonline.repository.{CampaignCatalog, InMemoryCampaignCatalog}
 
 final class GameApp(
     screens: ScreenManager,
     factory: ScreenFactory,
-    initialPlayerName: Option[String] = None,
-    onPlayerConfigured: String => Either[String, Unit] = _ => Right(()),
+    initialPlayer: Option[Player] = None,
+    onPlayerConfigured: String => Either[String, Player] = name => Right(Player.fromProfile(PlayerProfile(name))),
     campaignCatalog: CampaignCatalog = new InMemoryCampaignCatalog
 ):
   private val frame = new JFrame("D&D Online")
   private val controller: AppController = DefaultAppController(frame, screens)
+  private var currentPlayer: Option[Player] = initialPlayer
   private val startScreen = factory.createStartScreen(() => controller.start())
   private val menuScreen = factory.createMenuScreen(
     () => controller.newGame(),
@@ -26,13 +28,19 @@ final class GameApp(
   private val setupScreen = ScreenView(new PlayerSetupPanel(
     background = Assets.screenBackground(Assets.ScreenBackground.Start),
     onContinue = name =>
-      onPlayerConfigured(name).map { _ =>
-        frame.setTitle(s"D&D Online — $name")
+      onPlayerConfigured(name).map { player =>
+        currentPlayer = Some(player)
+        frame.setTitle(s"D&D Online — ${player.name}")
         screens.show("start")
+        ()
       }
   ))
   private val campaignListScreen = factory.createCampaignListScreen(
     campaigns = campaignCatalog.list(),
+    onCreateCampaign = name => currentPlayer
+      .toRight("No se encontró el perfil del jugador.")
+      .map(campaignCatalog.create(name, _)),
+    onSelectCampaign = campaign => controller.selectCampaign(campaign),
     onBack = () => controller.start()
   )
 
@@ -48,14 +56,14 @@ final class GameApp(
     screens.register("setup", setupScreen)
     screens.register("campaigns", campaignListScreen)
     frame.setContentPane(screens.root)
-    frame.setTitle(initialPlayerName.fold("D&D Online")(name => s"D&D Online — $name"))
-    screens.show(if initialPlayerName.isDefined then "start" else "setup")
+    frame.setTitle(initialPlayer.fold("D&D Online")(player => s"D&D Online — ${player.name}"))
+    screens.show(if initialPlayer.isDefined then "start" else "setup")
     frame.setVisible(true)
 
 object GameApp:
   def apply(
-      initialPlayerName: Option[String] = None,
-      onPlayerConfigured: String => Either[String, Unit] = _ => Right(()),
+      initialPlayer: Option[Player] = None,
+      onPlayerConfigured: String => Either[String, Player] = name => Right(Player.fromProfile(PlayerProfile(name))),
       campaignCatalog: CampaignCatalog = new InMemoryCampaignCatalog
   ): GameApp =
-    new GameApp(new ScreenManager, ScreenFactory.default, initialPlayerName, onPlayerConfigured, campaignCatalog)
+    new GameApp(new ScreenManager, ScreenFactory.default, initialPlayer, onPlayerConfigured, campaignCatalog)

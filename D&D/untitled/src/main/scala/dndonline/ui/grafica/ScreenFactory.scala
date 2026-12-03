@@ -13,7 +13,12 @@ trait GameScreenFactory:
   def createGameScreen(onMainMenu: () => Unit, onExit: () => Unit): ScreenView
 
 trait CampaignListScreenFactory:
-  def createCampaignListScreen(campaigns: Seq[Campaign], onBack: () => Unit): ScreenView
+  def createCampaignListScreen(
+      campaigns: Seq[Campaign],
+      onCreateCampaign: String => Either[String, Campaign],
+      onSelectCampaign: Campaign => Unit,
+      onBack: () => Unit
+  ): ScreenView
 
 trait ScreenFactory extends StartScreenFactory, MenuScreenFactory, GameScreenFactory, CampaignListScreenFactory
 
@@ -51,10 +56,17 @@ private object DefaultScreenFactory extends ScreenFactory:
     )
     ScreenView(panel)
 
-  override def createCampaignListScreen(campaigns: Seq[Campaign], onBack: () => Unit): ScreenView =
+  override def createCampaignListScreen(
+      campaigns: Seq[Campaign],
+      onCreateCampaign: String => Either[String, Campaign],
+      onSelectCampaign: Campaign => Unit,
+      onBack: () => Unit
+  ): ScreenView =
     ScreenView(new CampaignListPanel(
       background = Assets.screenBackground(Assets.ScreenBackground.Menu),
       campaigns = campaigns,
+      onCreateCampaign = onCreateCampaign,
+      onSelectCampaign = onSelectCampaign,
       onBack = onBack
     ))
 
