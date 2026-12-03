@@ -3,6 +3,7 @@ package dndonline.repository
 import dndonline.model.{Campaign, Character, Player, PlayerDataDirectories}
 import java.nio.file.{Files, Path, StandardOpenOption}
 import java.util.Properties
+import java.util.UUID
 import scala.jdk.CollectionConverters.*
 import scala.util.Using
 
@@ -21,6 +22,7 @@ final class FileCharacterCatalog(directories: PlayerDataDirectories) extends Cha
         paths.iterator().asScala
           .filter(Files.isRegularFile(_))
           .flatMap(readCharacter)
+          .filter(_.campaignId == campaign.id)
           .toVector
           .sortBy(_.name.toLowerCase)
       }
@@ -52,7 +54,9 @@ final class FileCharacterCatalog(directories: PlayerDataDirectories) extends Cha
     Option.when(file.getFileName.toString == s"${character.id}.properties")(character)
 
   private def directoryFor(campaign: Campaign): Path =
-    directories.campaigns.resolve(campaign.id).resolve("characters")
+    directoryFor(campaign.id)
 
   private def directoryFor(campaignId: String): Path =
-    directories.campaigns.resolve(campaignId).resolve("characters")
+    val campaignUuid = UUID.fromString(campaignId)
+    require(campaignUuid.toString == campaignId, "El identificador de campaña debe ser un UUID canónico")
+    directories.campaigns.resolve(campaignUuid.toString).resolve("characters")

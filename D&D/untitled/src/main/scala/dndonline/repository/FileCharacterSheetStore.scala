@@ -3,12 +3,19 @@ package dndonline.repository
 import dndonline.model.{AbilityScores, Character, CharacterSheet, PlayerDataDirectories}
 import java.nio.file.{Files, Path, StandardOpenOption}
 import java.util.Properties
+import java.util.UUID
 import scala.util.Using
 
 final class FileCharacterSheetStore(directories: PlayerDataDirectories) extends CharacterSheetStore:
   override def load(character: Character): CharacterSheet =
     val sheetFile = fileFor(character)
-    if Files.isRegularFile(sheetFile) then read(sheetFile)
+    if Files.isRegularFile(sheetFile) then
+      val sheet = read(sheetFile)
+      require(
+        sheet.characterId == character.id && sheet.campaignId == character.campaignId,
+        "La hoja debe corresponder al personaje y a su campaña"
+      )
+      sheet
     else
       val sheet = CharacterSheet.empty(character)
       save(sheet)
@@ -73,4 +80,8 @@ final class FileCharacterSheetStore(directories: PlayerDataDirectories) extends 
     fileFor(character.campaignId, character.id)
 
   private def fileFor(campaignId: String, characterId: String): Path =
-    directories.campaigns.resolve(campaignId).resolve("characters").resolve(s"$characterId.sheet.properties")
+    val campaignUuid = UUID.fromString(campaignId)
+    val characterUuid = UUID.fromString(characterId)
+    require(campaignUuid.toString == campaignId, "El identificador de campaña debe ser un UUID canónico")
+    require(characterUuid.toString == characterId, "El identificador de personaje debe ser un UUID canónico")
+    directories.campaigns.resolve(campaignUuid.toString).resolve("characters").resolve(s"$characterUuid.sheet.properties")

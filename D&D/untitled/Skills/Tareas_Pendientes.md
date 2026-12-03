@@ -3,7 +3,7 @@
 Registro operativo del plan de sprints. La fuente de alcance es [Plan_Sprints_Dungeon_Dragons_Online.txt](../Plan_Sprints_Dungeon_Dragons_Online.txt). Las tareas comienzan pendientes; solo se marcan `[x]` tras verificarlas contra el código con la skill [seguimiento-tareas](seguimiento-tareas/SKILL.md).
 
 Última revisión: 2026-12-03
-Resumen: Sprint 1: 7/7 tareas implementadas; Sprint 2: 7/7 tareas implementadas; Sprint 3: 4/8 tareas implementadas. Sigue pendiente comprobar el arranque ejecutable del proyecto por el bloqueo de compilación en el entorno.
+Resumen: Sprint 1: 7/7 tareas implementadas; Sprint 2: 7/7 tareas implementadas; Sprint 3: 5/8 tareas implementadas. Sigue pendiente comprobar el arranque ejecutable del proyecto por el bloqueo de compilación en el entorno.
 
 ## Sprint 1 — Estructura inicial y configuración del jugador
 
@@ -85,7 +85,7 @@ Desarrollar el sistema de personajes y su correspondiente hoja de personaje.
 - [x] Diseñar la estructura de la hoja de personaje.
 - [x] Incorporar atributos y características correspondientes.
 - [x] Implementar los cálculos automáticos de la hoja.
-- [ ] Asociar cada personaje a una campaña.
+- [x] Asociar cada personaje a una campaña.
 - [ ] Permitir que un jugador tenga diferentes personajes en distintas campañas.
 - [ ] Implementar la edición de personajes.
 - [ ] Incorporar la importación y exportación de personajes.
@@ -103,6 +103,12 @@ Los jugadores pueden crear personajes y administrar sus características dentro 
 - [ ] Se pueden exportar e importar hojas de personaje según las reglas de la campaña.
 
 ## Notas de verificación
+
+**Implementación del Sprint 3 — asociación de personajes a campañas (2026-12-03):**
+
+- `Character` mantiene los identificadores de campaña y propietario; `FileCharacterCatalog` verifica que el propietario pertenezca a la campaña, persiste cada personaje en la carpeta de esa campaña y filtra por `campaignId` al listar. `FileCharacterSheetStore` confirma la identidad de la ficha y usa identificadores UUID canónicos al construir rutas.
+- Skills aplicadas: SOLID (almacenamiento encapsulado por catálogo), Clean Code (validaciones y rutas específicas), MVC/MVVM (invariantes en modelos/repositorios), Sistema de funcionamiento (aislamiento y carga dentro de campaña) y Seguimiento de tareas (asociación revisada en creación, persistencia y lectura).
+- Verificación: inspección estática y `git diff --check`; no se ejecutaron pruebas. La compilación sigue impedida por el bloqueo del compiler bridge bajo `target`. No requiere recursos gráficos externos.
 
 **Implementación del Sprint 3 — cálculos automáticos (2026-12-03):**
 
