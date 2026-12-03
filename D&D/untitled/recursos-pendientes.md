@@ -6,5 +6,6 @@ Registro de recursos visuales externos necesarios para el Sprint 3.
 | --- | --- | --- | --- |
 | Sprint 3, tarea 1 — creación de personajes | Ninguno requerido | No aplica | La pantalla de creación utiliza componentes Swing y fondos ya incluidos en la aplicación. No requiere ilustraciones, iconos ni archivos gráficos nuevos. |
 | Sprint 3, tarea 2 — hoja de personaje | Ninguno requerido | No aplica | La hoja de consulta usa paneles, etiquetas y fondos existentes. |
+| Sprint 3, tarea 3 — atributos y características | Ninguno requerido | No aplica | Los valores se presentan como etiquetas Swing con el estilo ya existente. |
 
 Las pantallas y controles construidos con Swing no se consideran recursos gráficos externos. Se agregará una entrada cuando una tarea requiera una ilustración, icono, textura u otro archivo visual que no esté disponible en el proyecto.
