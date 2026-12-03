@@ -6,7 +6,7 @@ import java.util.Properties
 import scala.util.Using
 
 object CharacterSheetTransfer:
-  def export(sheet: CharacterSheet, target: Path): Unit =
+  def exportTo(sheet: CharacterSheet, target: Path): Unit =
     Option(target.getParent).foreach(parent => Files.createDirectories(parent))
     Using.resource(Files.newOutputStream(
       target,

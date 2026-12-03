@@ -93,7 +93,7 @@ final class GameApp(
 
   private def exportCharacterSheet(character: dndonline.model.Character, target: Path): Either[String, Unit] =
     try
-      CharacterSheetTransfer.export(characterSheetStore.load(character), target)
+      CharacterSheetTransfer.exportTo(characterSheetStore.load(character), target)
       Right(())
     catch
       case NonFatal(error) => Left(Option(error.getMessage).getOrElse("No se pudo exportar la hoja."))
