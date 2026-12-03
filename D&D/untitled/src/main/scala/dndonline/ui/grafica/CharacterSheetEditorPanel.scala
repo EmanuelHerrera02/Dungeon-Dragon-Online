@@ -9,7 +9,7 @@ final class CharacterSheetEditorPanel(initialSheet: CharacterSheet) extends JPan
   private val ancestry = textField(initialSheet.ancestry)
   private val characterClass = textField(initialSheet.characterClass)
   private val level = numberField(initialSheet.level, 1, 20)
-  private val background = textField(initialSheet.background)
+  private val backgroundField = textField(initialSheet.background)
   private val appearance = textField(initialSheet.appearance)
   private val personality = textField(initialSheet.personality)
   private val strength = numberField(initialSheet.abilityScores.strength, 1, 30)
@@ -26,7 +26,7 @@ final class CharacterSheetEditorPanel(initialSheet: CharacterSheet) extends JPan
   addField("Linaje", ancestry)
   addField("Clase", characterClass)
   addField("Nivel", level)
-  addField("Trasfondo", background)
+  addField("Trasfondo", backgroundField)
   addField("Apariencia", appearance)
   addField("Personalidad", personality)
   addField("Fuerza", strength)
@@ -46,7 +46,7 @@ final class CharacterSheetEditorPanel(initialSheet: CharacterSheet) extends JPan
         ancestry = ancestry.getText.trim,
         characterClass = characterClass.getText.trim,
         level = numberValue(level),
-        background = background.getText.trim,
+        background = backgroundField.getText.trim,
         appearance = appearance.getText.trim,
         personality = personality.getText.trim,
         abilityScores = AbilityScores(
