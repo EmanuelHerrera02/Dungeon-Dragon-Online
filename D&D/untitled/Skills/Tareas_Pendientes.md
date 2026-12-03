@@ -52,7 +52,7 @@ Implementar la estructura lógica del sistema y permitir crear y administrar cam
 - [x] Crear las entidades principales: Jugador, Campaña y Personaje.
 - [x] Establecer las relaciones entre las entidades.
 - [x] Implementar la creación de campañas.
-- [ ] Registrar al creador como Master inicial.
+- [x] Registrar al creador como Master inicial.
 - [ ] Crear una pantalla para visualizar las campañas disponibles.
 - [ ] Implementar la selección de una campaña.
 - [ ] Establecer una estructura independiente para cada campaña.
@@ -65,7 +65,7 @@ Un jugador puede crear campañas, visualizarlas y seleccionar una para ingresar.
 
 - [x] Se pueden crear múltiples campañas.
 - [x] Cada campaña tiene un identificador único.
-- [ ] El creador queda registrado como Master.
+- [x] El creador queda registrado como Master.
 - [ ] Las campañas mantienen sus propios datos.
 - [ ] Se puede seleccionar una campaña existente.
 
@@ -88,6 +88,12 @@ Un jugador puede crear campañas, visualizarlas y seleccionar una para ingresar.
 - `CampaignCatalog` define las operaciones para crear, listar y buscar campañas; `InMemoryCampaignCatalog` crea IDs UUID y permite mantener varias campañas durante la sesión.
 - Skills aplicadas: SOLID (catálogo detrás de una interfaz sustituible), Clean Code (operaciones pequeñas y nombres explícitos), MVC/MVVM (servicio/repositorio sin UI), Sistema de funcionamiento (campañas consultables por ID) y Seguimiento de tareas (creación y criterios de multiplicidad/ID verificados).
 - Verificación: inspección estática y `git diff --check`; persistencia aún pendiente en la tarea de estructura independiente por campaña.
+
+**Implementación del Sprint 2 — Master inicial (2026-12-02):**
+
+- `Campaign.draft` registra al creador como Master y como participante; el modelo valida que tanto creador como Master pertenezcan a la campaña.
+- Skills aplicadas: SOLID (regla en entidad del dominio), Clean Code (invariante explícita), MVC/MVVM (regla independiente de UI), Sistema de funcionamiento (creador obtiene autoridad inicial) y Seguimiento de tareas (cuarta tarea contrastada con el modelo).
+- Verificación: revisión estática y `git diff --check`; persistencia de la asignación se verificará al terminar el almacén por campaña.
 
 **Revisión inicial previa a implementación (2026-12-02):**
 

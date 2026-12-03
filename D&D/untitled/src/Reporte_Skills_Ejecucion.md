@@ -27,6 +27,15 @@
 - Seguimiento de tareas: tarea de creación y criterios de multiplicidad e ID verificados; Master y persistencia aún pendientes.
 - Verificación: revisión estática y `git diff --check`; no se ejecutaron pruebas.
 
+### Sprint 2 — asignación inicial del Master (2026-12-02)
+
+- SOLID: la invariante de Master pertenece al modelo `Campaign`.
+- Clean Code: `masterPlayerId` es obligatorio y se valida contra los participantes.
+- MVC/MVVM: la regla no depende de la vista ni del controlador.
+- Sistema de funcionamiento: el creador se establece como Master al crear la campaña.
+- Seguimiento de tareas: cuarta tarea marcada completa; la persistencia se confirma con la última tarea.
+- Verificación: inspección estática y `git diff --check`; no se ejecutaron pruebas.
+
 ## Registro de Sprint 2 en tareas pendientes — 2026-12-02
 
 - Seguimiento de tareas: se comparó el bloque Sprint 2 del plan TXT y se incorporaron objetivo, prioridad, duración, siete tareas, resultado esperado y cinco criterios, todos pendientes.
