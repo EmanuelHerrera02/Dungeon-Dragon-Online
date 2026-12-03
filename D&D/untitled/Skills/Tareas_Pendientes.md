@@ -400,3 +400,8 @@ Los jugadores pueden realizar tiradas de dados y consultar sus resultados.
 - Skills aplicadas: SOLID (modelo, almacenamiento, vista y orquestación separados), Clean Code (nombres y manejo explícito de errores), MVC/MVVM (vista delega al flujo de aplicación), Sistema de funcionamiento (flujo de primer inicio y posteriores) y Seguimiento de tareas (Sprint 1 actualizado con esta evidencia).
 - Verificación: `sbt --batch compile` continúa bloqueado por `AccessDeniedException` al reemplazar JAR bajo `target`; el comando `Compile / compile` aislado no produjo salida de compilación. La implementación de persistencia y reconocimiento se comprobó por inspección estática.
 - Queda pendiente únicamente confirmar que la aplicación inicia correctamente en ejecución; no se marcó ese criterio por la limitación de compilación del entorno.
+
+## Solicitudes adicionales
+
+- [ ] Agregar y ejecutar pruebas para la creación de campañas y personajes, cubriendo los flujos que actualmente presentan fallos.
+- [ ] Eliminar las campañas y los personajes persistidos del jugador para dejar el proyecto sin registros creados, conservando su perfil local.
