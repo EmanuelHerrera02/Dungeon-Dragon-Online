@@ -8,10 +8,12 @@ import javax.swing.{JLabel, JPanel, JScrollPane, SwingConstants}
 final class CharacterSheetPanel(
     background: BufferedImage,
     character: Character,
-    sheet: CharacterSheet,
+    initialSheet: CharacterSheet,
+    onSaveSheet: CharacterSheet => Either[String, Unit],
     onBack: () => Unit
 ) extends JPanel(new BorderLayout(0, 20)):
   setOpaque(false)
+  private var currentSheet = initialSheet
 
   private val title = new JLabel(character.name, SwingConstants.CENTER)
   title.setForeground(Color.WHITE)
@@ -20,35 +22,66 @@ final class CharacterSheetPanel(
 
   private val details = new JPanel(new GridLayout(0, 2, 16, 12))
   details.setOpaque(false)
-  addSection("Linaje", sheet.ancestry)
-  addSection("Clase", sheet.characterClass)
-  addSection("Nivel", sheet.level.toString)
-  addSection("Trasfondo", sheet.background)
-  addSection("Apariencia", sheet.appearance)
-  addSection("Personalidad", sheet.personality)
-  addAbility("Fuerza", sheet.abilityScores.strength)
-  addAbility("Destreza", sheet.abilityScores.dexterity)
-  addAbility("Constitución", sheet.abilityScores.constitution)
-  addAbility("Inteligencia", sheet.abilityScores.intelligence)
-  addAbility("Sabiduría", sheet.abilityScores.wisdom)
-  addAbility("Carisma", sheet.abilityScores.charisma)
-  addSection("Puntos de golpe", s"${sheet.currentHitPoints} / ${sheet.maximumHitPoints}")
-  addSection("Clase de armadura", sheet.armorClass.toString)
-  addSection("Velocidad", s"${sheet.speed} pies")
-  addSection("Bonificador por competencia", s"+${sheet.proficiencyBonus}")
-  addSection("Iniciativa", signed(sheet.initiativeModifier))
-  addSection("Percepción pasiva", sheet.passivePerception.toString)
+  renderDetails()
 
+  private val editButton = ButtonStyler.create("Editar hoja", true, 200, 54, 17f)
+  editButton.addActionListener(_ => editSheet())
   private val backButton = ButtonStyler.create("Volver a personajes", true, 230, 54, 17f)
   backButton.addActionListener(_ => onBack())
   private val footer = new JPanel()
   footer.setOpaque(false)
   footer.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 20, 24, 20))
+  footer.add(editButton)
   footer.add(backButton)
 
   add(title, BorderLayout.NORTH)
   add(new JScrollPane(details), BorderLayout.CENTER)
   add(footer, BorderLayout.SOUTH)
+
+  private def renderDetails(): Unit =
+    details.removeAll()
+    addSection("Linaje", currentSheet.ancestry)
+    addSection("Clase", currentSheet.characterClass)
+    addSection("Nivel", currentSheet.level.toString)
+    addSection("Trasfondo", currentSheet.background)
+    addSection("Apariencia", currentSheet.appearance)
+    addSection("Personalidad", currentSheet.personality)
+    addAbility("Fuerza", currentSheet.abilityScores.strength)
+    addAbility("Destreza", currentSheet.abilityScores.dexterity)
+    addAbility("Constitución", currentSheet.abilityScores.constitution)
+    addAbility("Inteligencia", currentSheet.abilityScores.intelligence)
+    addAbility("Sabiduría", currentSheet.abilityScores.wisdom)
+    addAbility("Carisma", currentSheet.abilityScores.charisma)
+    addSection("Puntos de golpe", s"${currentSheet.currentHitPoints} / ${currentSheet.maximumHitPoints}")
+    addSection("Clase de armadura", currentSheet.armorClass.toString)
+    addSection("Velocidad", s"${currentSheet.speed} pies")
+    addSection("Bonificador por competencia", s"+${currentSheet.proficiencyBonus}")
+    addSection("Iniciativa", signed(currentSheet.initiativeModifier))
+    addSection("Percepción pasiva", currentSheet.passivePerception.toString)
+    details.revalidate()
+    details.repaint()
+
+  private def editSheet(): Unit =
+    val editor = new CharacterSheetEditorPanel(currentSheet)
+    val result = javax.swing.JOptionPane.showConfirmDialog(
+      this,
+      new javax.swing.JScrollPane(editor),
+      s"Editar hoja de ${character.name}",
+      javax.swing.JOptionPane.OK_CANCEL_OPTION,
+      javax.swing.JOptionPane.PLAIN_MESSAGE
+    )
+    if result == javax.swing.JOptionPane.OK_OPTION then
+      editor.updatedSheet match
+        case Left(message) => showError(message)
+        case Right(updatedSheet) =>
+          onSaveSheet(updatedSheet) match
+            case Left(message) => showError(message)
+            case Right(_) =>
+              currentSheet = updatedSheet
+              renderDetails()
+
+  private def showError(message: String): Unit =
+    javax.swing.JOptionPane.showMessageDialog(this, message, "No se pudo guardar la hoja", javax.swing.JOptionPane.ERROR_MESSAGE)
 
   private def addSection(label: String, value: String): Unit =
     val heading = new JLabel(label)

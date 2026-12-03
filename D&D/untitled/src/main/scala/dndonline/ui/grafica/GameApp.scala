@@ -74,11 +74,19 @@ final class GameApp(
     val sheetScreen = ScreenView(new CharacterSheetPanel(
       background = Assets.screenBackground(Assets.ScreenBackground.Menu),
       character = character,
-      sheet = characterSheetStore.load(character),
+      initialSheet = characterSheetStore.load(character),
+      onSaveSheet = saveCharacterSheet,
       onBack = () => screens.show("characters")
     ))
     screens.register("character-sheet", sheetScreen)
     screens.show("character-sheet")
+
+  private def saveCharacterSheet(sheet: dndonline.model.CharacterSheet): Either[String, Unit] =
+    try
+      characterSheetStore.save(sheet)
+      Right(())
+    catch
+      case NonFatal(error) => Left(Option(error.getMessage).getOrElse("No se pudo guardar la hoja."))
 
   private def createCharacter(name: String, campaign: Campaign, player: Player): Either[String, dndonline.model.Character] =
     try Right(characterCatalog.create(name, campaign, player))

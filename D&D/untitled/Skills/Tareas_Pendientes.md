@@ -3,7 +3,7 @@
 Registro operativo del plan de sprints. La fuente de alcance es [Plan_Sprints_Dungeon_Dragons_Online.txt](../Plan_Sprints_Dungeon_Dragons_Online.txt). Las tareas comienzan pendientes; solo se marcan `[x]` tras verificarlas contra el código con la skill [seguimiento-tareas](seguimiento-tareas/SKILL.md).
 
 Última revisión: 2026-12-03
-Resumen: Sprint 1: 7/7 tareas implementadas; Sprint 2: 7/7 tareas implementadas; Sprint 3: 6/8 tareas implementadas. Sigue pendiente comprobar el arranque ejecutable del proyecto por el bloqueo de compilación en el entorno.
+Resumen: Sprint 1: 7/7 tareas implementadas; Sprint 2: 7/7 tareas implementadas; Sprint 3: 7/8 tareas implementadas. Sigue pendiente comprobar el arranque ejecutable del proyecto por el bloqueo de compilación en el entorno.
 
 ## Sprint 1 — Estructura inicial y configuración del jugador
 
@@ -87,7 +87,7 @@ Desarrollar el sistema de personajes y su correspondiente hoja de personaje.
 - [x] Implementar los cálculos automáticos de la hoja.
 - [x] Asociar cada personaje a una campaña.
 - [x] Permitir que un jugador tenga diferentes personajes en distintas campañas.
-- [ ] Implementar la edición de personajes.
+- [x] Implementar la edición de personajes.
 - [ ] Incorporar la importación y exportación de personajes.
 
 ### Resultado esperado
@@ -103,6 +103,12 @@ Los jugadores pueden crear personajes y administrar sus características dentro 
 - [ ] Se pueden exportar e importar hojas de personaje según las reglas de la campaña.
 
 ## Notas de verificación
+
+**Implementación del Sprint 3 — edición de personajes (2026-12-03):**
+
+- `CharacterSheetEditorPanel` ofrece campos para identidad, atributos y estadísticas; valida los valores mediante los invariantes del modelo. `CharacterSheetPanel` permite editar y guardar, y `GameApp` delega el guardado al `CharacterSheetStore` manteniendo los identificadores existentes.
+- Skills aplicadas: SOLID (formulario separado de almacenamiento), Clean Code (validación encapsulada y mensajes de error), MVC/MVVM (vista delega la actualización), Sistema de funcionamiento (edición → validación → persistencia → refresco) y Seguimiento de tareas (flujo de edición revisado desde UI hasta archivo).
+- Verificación: revisión estática y `git diff --check`; compilación bloqueada por `AccessDeniedException` al reemplazar el compiler bridge de Scala en `target`. No se ejecutaron pruebas. No se requieren recursos gráficos externos.
 
 **Implementación del Sprint 3 — personajes independientes por campaña (2026-12-03):**
 
