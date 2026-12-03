@@ -54,6 +54,24 @@
 - Seguimiento de tareas: la tarea de selección y su criterio están completos; persiste la tarea de almacenamiento separado.
 - Verificación: inspección estática y `git diff --check`; no se ejecutaron pruebas.
 
+### Sprint 2 — persistencia independiente por campaña (2026-12-02)
+
+- SOLID: `FileCampaignCatalog` implementa el contrato `CampaignCatalog`, separado de la interfaz.
+- Clean Code: serialización y lectura encapsuladas; cada entidad se valida al reconstruirse.
+- MVC/MVVM: el catálogo persiste datos sin dependencias de Swing.
+- Sistema de funcionamiento: cada campaña se guarda por UUID en su propio directorio, se enumeran al inicio y la pantalla permite seleccionar las cargadas.
+- Seguimiento de tareas: las siete tareas y los cinco criterios del Sprint 2 quedan marcados completos.
+- Verificación: revisión estática y `git diff --check`; no se ejecutaron pruebas. La compilación queda sin confirmar por el bloqueo de reemplazo de artefactos sbt en `target`.
+
+## Sprint 2 — validación final (2026-12-02)
+
+- SOLID: modelos de dominio, catálogo, controlador y panel conservan responsabilidades separadas.
+- Clean Code: operaciones y propiedades tienen nombres descriptivos; los IDs de ruta se validan como UUID canónicos.
+- MVC/MVVM: vista delega creación/selección por callbacks y el catálogo de archivos no depende de Swing.
+- Sistema de funcionamiento: creación, asignación de Master, almacenamiento aislado, relectura, listado y selección conectados en el flujo de la aplicación.
+- Seguimiento de tareas: las siete tareas y los cinco criterios del Sprint 2 se contrastaron con código y se marcaron completos.
+- Verificación técnica: `git diff --check` correcto. `sbt --batch compile` intentado; se bloquea al reemplazar `target/out/jvm/scala-3.8.4/untitled-build/untitled-build_sbt2_3-0.1.0-SNAPSHOT.jar` con `AccessDeniedException`, antes de emitir errores del código Scala. No se ejecutaron pruebas.
+
 ## Registro de Sprint 2 en tareas pendientes — 2026-12-02
 
 - Seguimiento de tareas: se comparó el bloque Sprint 2 del plan TXT y se incorporaron objetivo, prioridad, duración, siete tareas, resultado esperado y cinco criterios, todos pendientes.

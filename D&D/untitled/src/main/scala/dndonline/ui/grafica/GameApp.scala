@@ -4,6 +4,7 @@ import java.awt.Dimension
 import javax.swing.{JFrame, WindowConstants}
 import dndonline.model.{Player, PlayerProfile}
 import dndonline.repository.{CampaignCatalog, InMemoryCampaignCatalog}
+import scala.util.control.NonFatal
 
 final class GameApp(
     screens: ScreenManager,
@@ -37,12 +38,17 @@ final class GameApp(
   ))
   private val campaignListScreen = factory.createCampaignListScreen(
     campaigns = campaignCatalog.list(),
-    onCreateCampaign = name => currentPlayer
-      .toRight("No se encontró el perfil del jugador.")
-      .map(campaignCatalog.create(name, _)),
+    onCreateCampaign = createCampaign,
     onSelectCampaign = campaign => controller.selectCampaign(campaign),
     onBack = () => controller.start()
   )
+
+  private def createCampaign(name: String): Either[String, dndonline.model.Campaign] =
+    currentPlayer.toRight("No se encontró el perfil del jugador.").flatMap { player =>
+      try Right(campaignCatalog.create(name, player))
+      catch
+        case NonFatal(error) => Left(Option(error.getMessage).getOrElse("No se pudo guardar la campaña."))
+    }
 
   def show(): Unit =
     frame.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE)

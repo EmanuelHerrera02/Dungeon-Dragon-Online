@@ -3,7 +3,7 @@
 Registro operativo del plan de sprints. La fuente de alcance es [Plan_Sprints_Dungeon_Dragons_Online.txt](../Plan_Sprints_Dungeon_Dragons_Online.txt). Las tareas comienzan pendientes; solo se marcan `[x]` tras verificarlas contra el código con la skill [seguimiento-tareas](seguimiento-tareas/SKILL.md).
 
 Última revisión: 2026-12-02
-Resumen: 7 de 7 tareas implementadas; 1 criterio de finalización queda pendiente de verificación de ejecución.
+Resumen: Sprint 1: 7/7 tareas implementadas; Sprint 2: 7/7 tareas implementadas. Sigue pendiente comprobar el arranque ejecutable del proyecto por el bloqueo de compilación en el entorno.
 
 ## Sprint 1 — Estructura inicial y configuración del jugador
 
@@ -55,7 +55,7 @@ Implementar la estructura lógica del sistema y permitir crear y administrar cam
 - [x] Registrar al creador como Master inicial.
 - [x] Crear una pantalla para visualizar las campañas disponibles.
 - [x] Implementar la selección de una campaña.
-- [ ] Establecer una estructura independiente para cada campaña.
+- [x] Establecer una estructura independiente para cada campaña.
 
 ### Resultado esperado
 
@@ -66,7 +66,7 @@ Un jugador puede crear campañas, visualizarlas y seleccionar una para ingresar.
 - [x] Se pueden crear múltiples campañas.
 - [x] Cada campaña tiene un identificador único.
 - [x] El creador queda registrado como Master.
-- [ ] Las campañas mantienen sus propios datos.
+- [x] Las campañas mantienen sus propios datos.
 - [x] Se puede seleccionar una campaña existente.
 
 ## Notas de verificación
@@ -106,6 +106,12 @@ Un jugador puede crear campañas, visualizarlas y seleccionar una para ingresar.
 - La pantalla permite crear y seleccionar campañas. El perfil local se convierte en entidad `Player`; la creación asocia al jugador y `AppController` abre la campaña elegida.
 - Skills aplicadas: SOLID (catálogo y controlador detrás de callbacks), Clean Code (acciones de creación/selección separadas), MVC/MVVM (la vista delega al catálogo/controlador), Sistema de funcionamiento (flujo menú → campañas → juego) y Seguimiento de tareas (selección y criterio de selección comprobados).
 - Verificación: inspección estática y `git diff --check`; los datos todavía son en memoria, a la espera del almacenamiento independiente del último trabajo.
+
+**Implementación del Sprint 2 — almacenamiento independiente por campaña (2026-12-02):**
+
+- `FileCampaignCatalog` guarda cada campaña en `campaigns/<UUID>/campaign.properties`, con una subcarpeta `characters/`; lista y carga campañas guardadas al iniciar. `Main` inyecta este catálogo persistente.
+- Skills aplicadas: SOLID (implementación de archivos tras la interfaz `CampaignCatalog`), Clean Code (lectura/escritura encapsuladas y claves explícitas), MVC/MVVM (almacén fuera de la UI), Sistema de funcionamiento (cada UUID tiene directorio propio y la selección carga campañas existentes) y Seguimiento de tareas (tarea y criterios de independencia/persistencia verificados).
+- Verificación: revisión estática y `git diff --check`; no se ejecutaron pruebas. `sbt --batch compile` falla antes de mostrar diagnósticos de Scala por `AccessDeniedException` al reemplazar el JAR de `untitled-build` bajo `target`.
 
 **Revisión inicial previa a implementación (2026-12-02):**
 

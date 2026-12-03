@@ -3,7 +3,7 @@ package dndonline
 import javax.swing.SwingUtilities
 import javax.swing.JOptionPane
 import dndonline.model.{Player, PlayerDataDirectories, PlayerProfile}
-import dndonline.repository.LocalPlayerProfileStore
+import dndonline.repository.{FileCampaignCatalog, LocalPlayerProfileStore}
 import dndonline.ui.grafica.GameApp
 import scala.util.control.NonFatal
 
@@ -15,16 +15,12 @@ object Main:
           val directories = PlayerDataDirectories.default()
           directories.prepare()
           val profileStore = new LocalPlayerProfileStore(directories)
+          val campaignCatalog = new FileCampaignCatalog(directories)
           val initialProfile = profileStore.load()
           GameApp(
             initialPlayer = initialProfile.map(Player.fromProfile),
-            onPlayerConfigured = name =>
-              try
-                val profile = PlayerProfile(name.trim)
-                profileStore.save(profile)
-                Right(Player.fromProfile(profile))
-              catch
-                case NonFatal(error) => Left(Option(error.getMessage).getOrElse("Error desconocido"))
+            onPlayerConfigured = name => savePlayer(name, profileStore),
+            campaignCatalog = campaignCatalog
           ).show()
         catch
           case NonFatal(error) =>
@@ -35,3 +31,11 @@ object Main:
               JOptionPane.ERROR_MESSAGE
             )
     )
+
+  private def savePlayer(name: String, profileStore: LocalPlayerProfileStore): Either[String, Player] =
+    try
+      val profile = PlayerProfile(name.trim)
+      profileStore.save(profile)
+      Right(Player.fromProfile(profile))
+    catch
+      case NonFatal(error) => Left(Option(error.getMessage).getOrElse("Error desconocido"))
