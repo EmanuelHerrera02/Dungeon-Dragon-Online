@@ -3,7 +3,7 @@
 Registro operativo del plan de sprints. La fuente de alcance es [Plan_Sprints_Dungeon_Dragons_Online.txt](../Plan_Sprints_Dungeon_Dragons_Online.txt). Las tareas comienzan pendientes; solo se marcan `[x]` tras verificarlas contra el código con la skill [seguimiento-tareas](seguimiento-tareas/SKILL.md).
 
 Última revisión: 2026-12-03
-Resumen: Sprint 1: 7/7 tareas implementadas; Sprint 2: 7/7 tareas implementadas; Sprint 3: 8/8 tareas implementadas; Sprint 4: 4/6 tareas implementadas. `sbt compile` sigue bloqueado al reemplazar el compiler bridge; se verifica con el compilador Scala directamente.
+Resumen: Sprint 1: 7/7 tareas implementadas; Sprint 2: 7/7 tareas implementadas; Sprint 3: 8/8 tareas implementadas; Sprint 4: 5/6 tareas implementadas. `sbt compile` sigue bloqueado al reemplazar el compiler bridge; se verifica con el compilador Scala directamente.
 
 ## Sprint 1 — Estructura inicial y configuración del jugador
 
@@ -118,7 +118,7 @@ Implementar el sistema de tiradas de dados para utilizar durante las partidas.
 - [x] Implementar los diferentes tipos de dados.
 - [x] Permitir seleccionar la cantidad de dados.
 - [x] Implementar el cálculo de resultados.
-- [ ] Mostrar los resultados en pantalla.
+- [x] Mostrar los resultados en pantalla.
 - [ ] Incorporar un historial de tiradas.
 
 ### Resultado esperado
@@ -134,6 +134,12 @@ Los jugadores pueden realizar tiradas de dados y consultar sus resultados.
 - [ ] El historial conserva las tiradas realizadas durante la sesión.
 
 ## Notas de verificación
+
+**Implementación del Sprint 4 — visualización de resultados (2026-12-03):**
+
+- `DiceRollerPanel` muestra inmediatamente la notación, cada resultado individual y el total calculado por `DiceRoll` después de cada tirada.
+- Skills aplicadas: SOLID (la vista presenta el resultado del modelo/servicio), Clean Code (formateo de resultados en una acción enfocada), MVC/MVVM (la pantalla invoca servicio y presenta respuesta), Sistema de funcionamiento (selección → tirada → resultado inmediato) y Seguimiento de tareas (criterio temporal comprobado por el flujo de eventos).
+- Verificación: compilación directa de todas las fuentes con Scala 3.8.4; `sbt compile` sigue bloqueado antes de fuentes. No se ejecutaron pruebas. Sin recursos gráficos externos.
 
 **Implementación del Sprint 4 — cálculo de resultados (2026-12-03):**
 

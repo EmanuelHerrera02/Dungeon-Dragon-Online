@@ -54,7 +54,9 @@ final class DiceRollerPanel(
     val dieType = dieTypeSelector.getSelectedItem.asInstanceOf[DieType]
     val quantity = quantitySelector.getValue.asInstanceOf[Int]
     onRoll(dieType, quantity) match
-      case Right(roll) => status.setText(s"Tirada generada: ${roll.results.size} dado(s) ${dieType.label}.")
+      case Right(roll) =>
+        val individualResults = roll.results.mkString(" + ")
+        status.setText(s"<html><div style='text-align:center'>${roll.notation}<br/>$individualResults<br/><b>Total: ${roll.total}</b></div></html>")
       case Left(message) => JOptionPane.showMessageDialog(this, message, "No se pudo lanzar", JOptionPane.ERROR_MESSAGE)
 
   private def createLabel(text: String): JLabel =
