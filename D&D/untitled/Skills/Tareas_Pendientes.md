@@ -5,6 +5,110 @@ Registro operativo del plan de sprints. La fuente de alcance es [Plan_Sprints_Du
 Última revisión: 2026-12-03
 Resumen: Sprint 1: 7/7 tareas implementadas; Sprint 2: 7/7 tareas implementadas; Sprint 3: 8/8 tareas implementadas; Sprint 4: 6/6 tareas implementadas. La compilación directa con Scala 3.8.4 pasa; `sbt compile` sigue bloqueado al reemplazar el compiler bridge.
 
+## Sprint 5 — Persistencia de datos
+
+**Prioridad:** Crítica
+
+### Tareas
+
+- [ ] Definir el mecanismo de almacenamiento.
+- [ ] Implementar el guardado de campañas.
+- [ ] Implementar el guardado de personajes.
+- [ ] Guardar inventarios, misiones y progreso narrativo.
+- [ ] Implementar la carga de campañas.
+- [ ] Implementar la recuperación del estado de una campaña.
+- [ ] Garantizar que las campañas sean independientes.
+
+## Sprint 6 — Arquitectura cliente-servidor y conectividad
+
+**Prioridad:** Crítica
+
+### Tareas
+
+- [ ] Implementar la estructura del servidor.
+- [ ] Implementar la estructura del cliente.
+- [ ] Establecer el protocolo de comunicación.
+- [ ] Implementar la conexión entre cliente y servidor.
+- [ ] Permitir que un jugador se conecte a una campaña.
+- [ ] Gestionar las conexiones activas.
+- [ ] Implementar la desconexión de jugadores.
+
+## Sprint 7 — Sincronización y multijugador
+
+**Prioridad:** Crítica
+
+### Tareas
+
+- [ ] Implementar el estado global de la campaña en el servidor.
+- [ ] Establecer un mecanismo de actualización entre clientes.
+- [ ] Sincronizar los cambios realizados en personajes.
+- [ ] Sincronizar las tiradas de dados.
+- [ ] Sincronizar los cambios en el progreso de la campaña.
+- [ ] Implementar la reconexión automática.
+- [ ] Garantizar que el servidor sea la autoridad sobre el estado compartido.
+
+## Sprint 8 — Administración de Master, permisos y visibilidad
+
+**Prioridad:** Crítica
+
+### Tareas
+
+- [ ] Implementar la transferencia de la credencial de Master.
+- [ ] Permitir que el Master administre la campaña.
+- [ ] Implementar los permisos correspondientes a cada jugador.
+- [ ] Implementar el ocultamiento selectivo de información.
+- [ ] Garantizar que los clientes reciban únicamente la información que pueden visualizar.
+- [ ] Implementar la selección de los modos Humano, Asistido e IA.
+- [ ] Implementar las reglas de transición entre modos.
+- [ ] Exigir la selección de un nuevo Master al abandonar el Modo IA.
+
+## Sprint 9 — Sistema de mapas
+
+**Prioridad:** Media
+
+### Tareas
+
+- [ ] Diseñar la estructura de almacenamiento de mapas.
+- [ ] Crear una biblioteca de mapas predeterminados.
+- [ ] Implementar la visualización de mapas.
+- [ ] Permitir que el Master seleccione un mapa.
+- [ ] Asociar mapas a campañas.
+- [ ] Implementar el cambio de mapa según el contexto narrativo.
+- [ ] Establecer las restricciones de visibilidad de los mapas.
+
+## Sprint 10 — Integración de Inteligencia Artificial
+
+**Prioridad:** Alta complejidad
+
+### Tareas
+
+- [ ] Investigar y seleccionar el mecanismo de integración con IA.
+- [ ] Implementar la comunicación con el modelo de IA.
+- [ ] Implementar el Modo Asistido.
+- [ ] Permitir que la IA proponga historia, personalidad y apariencia de personajes.
+- [ ] Implementar la asistencia narrativa al Master.
+- [ ] Implementar el Modo IA.
+- [ ] Permitir que la IA asuma el rol de Dungeon Master.
+- [ ] Integrar la IA con el estado de la campaña.
+- [ ] Garantizar que las propuestas respeten las reglas establecidas.
+
+## Sprint 11 — Integración, pruebas y despliegue
+
+**Prioridad:** Cierre del proyecto
+
+### Tareas
+
+- [ ] Realizar pruebas de integración.
+- [ ] Probar campañas con múltiples jugadores.
+- [ ] Verificar la persistencia y recuperación de datos.
+- [ ] Probar los cambios de Master y de modos de dirección.
+- [ ] Verificar permisos y restricciones de visibilidad.
+- [ ] Probar la reconexión de clientes.
+- [ ] Realizar pruebas de los módulos de IA.
+- [ ] Corregir errores encontrados.
+- [ ] Optimizar el rendimiento.
+- [ ] Preparar el despliegue del servidor y los clientes.
+
 ## Sprint 1 — Estructura inicial y configuración del jugador
 
 **Prioridad:** Crítica

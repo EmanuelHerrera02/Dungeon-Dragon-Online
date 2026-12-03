@@ -726,3 +726,28 @@ class MenuView(controller: MenuController):
 
 **Reporte Generado:** 24/07/2026 15:32  
 **Próxima Ejecución de Skills:** Después de refactorización
+
+## Revisión estructural y ejecución de Skills (2026-12-03)
+
+Alcance: inspección estática del árbol completo, archivos Scala, build, recursos y documentos del plan. No se ejecutaron pruebas ni se inició la interfaz.
+
+### Limpieza del repositorio
+
+- Se retiraron los directorios generados `.bsp`, `project/target`, `.idea/libraries` y `.idea/modules`, además de los metadatos locales ignorados de IntelliJ (`.idea/modules.xml` y `.idea/workspace.xml`). Se conservaron las configuraciones de IntelliJ que están versionadas.
+- `target/` está ignorado y contiene solo resultados de compilación, pero parte de sus archivos sigue bloqueada por procesos Java activos. Se eliminó lo que estaba desbloqueado; el directorio no pudo retirarse por completo.
+- Se conservaron `src/`, `project/build.properties`, `gráficos/`, la plantilla PDF, los documentos de Sprint y las Skills. Son fuentes, recursos o documentación necesarios.
+- Se comparó el plan original con el registro: los Sprints 5–11 no figuraban en `Skills/Tareas_Pendientes.md`. Se agregaron sus tareas como pendientes, manteniendo el plan original intacto.
+
+### Resultados por Skill
+
+- **Clean Code:** nombres de dominio claros y separación razonable entre modelos, repositorios, servicios y pantallas. Persisten oportunidades de reducir responsabilidades/tamaño en `GameApp.scala` (173 líneas), `CharacterSheetPanel.scala` (155) y `FileCharacterSheetStore.scala` (128); el proyecto no configura Scalafmt. La repetición de dibujo de fondos ya cuenta con `BackgroundRenderer`, y `ButtonStyler` centraliza estilos.
+- **SOLID:** catálogos, stores, `DiceRoller` e historial de tiradas usan abstracciones sustituibles. `Main` compone implementaciones concretas y `GameApp` recibe dependencias. La orquestación de pantallas y documentos en `GameApp` sigue siendo un punto de mejora de SRP/DIP; no hay jerarquías de dominio sustanciales para evaluar LSP.
+- **MVC/MVVM:** hay modelos independientes de Swing, repositorios/almacenes, pantallas y `AppController`. La aplicación se aproxima a MVC con navegación y callbacks; no implementa MVVM reactivo ni binding automático. `GameApp` concentra parte de la coordinación.
+- **Sistema de funcionamiento:** el flujo comprobable por código va de `Main` y la preparación del perfil a campañas, personajes, hoja PDF y tiradas de dados. Persisten límites de alcance: no se encontró cliente-servidor, sincronización multijugador ni lógica completa de mapas/IA. Las secciones antiguas de esta Skill y el diagnóstico anterior describen un estado previo (por ejemplo, afirman que no existe `model/`); deben leerse como historial y no como estado actual.
+- **Seguimiento de tareas:** se comparó el registro con los Sprints 1–11 del plan. Sprints 5–11 añadidos como pendientes; los criterios de Sprint 1 y 3 que ya estaban sin marcar se dejaron así porque esta revisión estructural no confirma por sí sola ejecución de la aplicación o todos los comportamientos.
+
+### Verificación
+
+- Revisión de estructura y dependencias por inspección de código; no se añadieron ni ejecutaron pruebas.
+- No se volvió a compilar para evitar recrear `target/` después de la limpieza. La última compilación directa registrada en el historial del proyecto había pasado antes de esta limpieza.
+- No se requirieron recursos gráficos nuevos; los recursos existentes se conservaron.
