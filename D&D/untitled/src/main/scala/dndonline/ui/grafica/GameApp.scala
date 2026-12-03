@@ -4,6 +4,7 @@ import java.awt.Dimension
 import javax.swing.{JFrame, WindowConstants}
 import dndonline.model.{Campaign, Player, PlayerProfile}
 import dndonline.repository.{CampaignCatalog, CharacterCatalog, CharacterSheetStore, CharacterSheetTransfer, InMemoryCampaignCatalog, InMemoryCharacterCatalog, InMemoryCharacterSheetStore}
+import dndonline.service.{DiceRoller, SecureDiceRoller}
 import java.nio.file.Path
 import scala.util.control.NonFatal
 
@@ -14,7 +15,8 @@ final class GameApp(
     onPlayerConfigured: String => Either[String, Player] = name => Right(Player.fromProfile(PlayerProfile(name))),
     campaignCatalog: CampaignCatalog = new InMemoryCampaignCatalog,
     characterCatalog: CharacterCatalog = new InMemoryCharacterCatalog,
-    characterSheetStore: CharacterSheetStore = new InMemoryCharacterSheetStore
+    characterSheetStore: CharacterSheetStore = new InMemoryCharacterSheetStore,
+    diceRoller: DiceRoller = new SecureDiceRoller()
 ):
   private val frame = new JFrame("D&D Online")
   private val controller: AppController = DefaultAppController(frame, screens)
@@ -65,11 +67,24 @@ final class GameApp(
           characters = characterCatalog.list(campaign, player),
           onCreateCharacter = name => createCharacter(name, campaign, player),
           onSelectCharacter = openCharacterSheet,
+          onOpenDiceRoller = openDiceRoller,
           onBack = () => screens.show("campaigns")
         ))
         screens.register("characters", characterScreen)
         frame.setTitle(s"D&D Online — ${campaign.name}")
         screens.show("characters")
+
+  private def openDiceRoller(): Unit =
+    val diceScreen = ScreenView(new DiceRollerPanel(
+      background = Assets.screenBackground(Assets.ScreenBackground.Menu),
+      onRoll = (dieType, quantity) =>
+        try Right(diceRoller.roll(dieType, quantity))
+        catch
+          case NonFatal(error) => Left(Option(error.getMessage).getOrElse("No se pudo realizar la tirada.")),
+      onBack = () => screens.show("characters")
+    ))
+    screens.register("dice-roller", diceScreen)
+    screens.show("dice-roller")
 
   private def openCharacterSheet(character: dndonline.model.Character): Unit =
     val sheetScreen = ScreenView(new CharacterSheetPanel(
@@ -130,6 +145,7 @@ object GameApp:
       onPlayerConfigured: String => Either[String, Player] = name => Right(Player.fromProfile(PlayerProfile(name))),
       campaignCatalog: CampaignCatalog = new InMemoryCampaignCatalog,
       characterCatalog: CharacterCatalog = new InMemoryCharacterCatalog,
-      characterSheetStore: CharacterSheetStore = new InMemoryCharacterSheetStore
+      characterSheetStore: CharacterSheetStore = new InMemoryCharacterSheetStore,
+      diceRoller: DiceRoller = new SecureDiceRoller()
   ): GameApp =
-    new GameApp(new ScreenManager, ScreenFactory.default, initialPlayer, onPlayerConfigured, campaignCatalog, characterCatalog, characterSheetStore)
+    new GameApp(new ScreenManager, ScreenFactory.default, initialPlayer, onPlayerConfigured, campaignCatalog, characterCatalog, characterSheetStore, diceRoller)

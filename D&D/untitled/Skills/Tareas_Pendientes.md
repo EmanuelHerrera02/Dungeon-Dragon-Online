@@ -3,7 +3,7 @@
 Registro operativo del plan de sprints. La fuente de alcance es [Plan_Sprints_Dungeon_Dragons_Online.txt](../Plan_Sprints_Dungeon_Dragons_Online.txt). Las tareas comienzan pendientes; solo se marcan `[x]` tras verificarlas contra el código con la skill [seguimiento-tareas](seguimiento-tareas/SKILL.md).
 
 Última revisión: 2026-12-03
-Resumen: Sprint 1: 7/7 tareas implementadas; Sprint 2: 7/7 tareas implementadas; Sprint 3: 8/8 tareas implementadas; Sprint 4: 2/6 tareas implementadas. `sbt compile` sigue bloqueado al reemplazar el compiler bridge; se verifica con el compilador Scala directamente.
+Resumen: Sprint 1: 7/7 tareas implementadas; Sprint 2: 7/7 tareas implementadas; Sprint 3: 8/8 tareas implementadas; Sprint 4: 3/6 tareas implementadas. `sbt compile` sigue bloqueado al reemplazar el compiler bridge; se verifica con el compilador Scala directamente.
 
 ## Sprint 1 — Estructura inicial y configuración del jugador
 
@@ -116,7 +116,7 @@ Implementar el sistema de tiradas de dados para utilizar durante las partidas.
 
 - [x] Crear el módulo de simulación de dados.
 - [x] Implementar los diferentes tipos de dados.
-- [ ] Permitir seleccionar la cantidad de dados.
+- [x] Permitir seleccionar la cantidad de dados.
 - [ ] Implementar el cálculo de resultados.
 - [ ] Mostrar los resultados en pantalla.
 - [ ] Incorporar un historial de tiradas.
@@ -134,6 +134,12 @@ Los jugadores pueden realizar tiradas de dados y consultar sus resultados.
 - [ ] El historial conserva las tiradas realizadas durante la sesión.
 
 ## Notas de verificación
+
+**Implementación del Sprint 4 — selección de cantidad (2026-12-03):**
+
+- `DiceRollerPanel` ofrece selector de tipo y cantidad (1–100) y se abre desde la pantalla de personajes de campaña. La acción delega la tirada al servicio inyectado `DiceRoller`.
+- Skills aplicadas: SOLID (UI depende de `DiceRoller`), Clean Code (control de cantidad y acciones separados), MVC/MVVM (pantalla delega la operación), Sistema de funcionamiento (campaña → pantalla de dados → servicio) y Seguimiento de tareas (flujo de selección conectado a generación).
+- Verificación: compilación directa de todas las fuentes con Scala 3.8.4; `sbt compile` sigue bloqueado al inicializar el compiler bridge. No se ejecutaron pruebas. No se necesitan recursos gráficos externos.
 
 **Implementación del Sprint 4 — tipos de dados (2026-12-03):**
 

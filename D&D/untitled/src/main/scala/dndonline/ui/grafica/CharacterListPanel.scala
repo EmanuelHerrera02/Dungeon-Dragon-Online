@@ -13,6 +13,7 @@ final class CharacterListPanel(
     characters: Seq[Character],
     onCreateCharacter: String => Either[String, Character],
     onSelectCharacter: Character => Unit,
+    onOpenDiceRoller: () => Unit,
     onBack: () => Unit
 ) extends JPanel(new BorderLayout(0, 24)):
   setOpaque(false)
@@ -51,11 +52,14 @@ final class CharacterListPanel(
   createButton.addActionListener(_ => promptForCharacterName())
   private val backButton = ButtonStyler.create("Volver a campañas", true, 230, 54, 17f)
   backButton.addActionListener(_ => onBack())
+  private val diceButton = ButtonStyler.create("Tirar dados", true, 200, 54, 17f)
+  diceButton.addActionListener(_ => onOpenDiceRoller())
   private val footer = new JPanel()
   footer.setOpaque(false)
   footer.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 20, 26, 20))
   footer.add(createButton)
   footer.add(selectButton)
+  footer.add(diceButton)
   footer.add(backButton)
 
   add(title, BorderLayout.NORTH)
