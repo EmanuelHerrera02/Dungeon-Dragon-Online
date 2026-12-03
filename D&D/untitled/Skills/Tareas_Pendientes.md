@@ -3,7 +3,7 @@
 Registro operativo del plan de sprints. La fuente de alcance es [Plan_Sprints_Dungeon_Dragons_Online.txt](../Plan_Sprints_Dungeon_Dragons_Online.txt). Las tareas comienzan pendientes; solo se marcan `[x]` tras verificarlas contra el código con la skill [seguimiento-tareas](seguimiento-tareas/SKILL.md).
 
 Última revisión: 2026-12-03
-Resumen: Sprint 1: 7/7 tareas implementadas; Sprint 2: 7/7 tareas implementadas; Sprint 3: 8/8 tareas implementadas. La verificación final de compilación está pendiente por el bloqueo del compiler bridge en el entorno.
+Resumen: Sprint 1: 7/7 tareas implementadas; Sprint 2: 7/7 tareas implementadas; Sprint 3: 8/8 tareas implementadas; Sprint 4: 1/6 tareas implementadas. `sbt compile` sigue bloqueado al reemplazar el compiler bridge; se verifica con el compilador Scala directamente.
 
 ## Sprint 1 — Estructura inicial y configuración del jugador
 
@@ -102,7 +102,44 @@ Los jugadores pueden crear personajes y administrar sus características dentro 
 - [ ] Los personajes de campañas distintas mantienen su progreso independiente.
 - [ ] Se pueden exportar e importar hojas de personaje según las reglas de la campaña.
 
+## Sprint 4 — Simulación de dados
+
+**Prioridad:** Media
+
+**Duración estimada:** 2 semanas
+
+### Objetivo
+
+Implementar el sistema de tiradas de dados para utilizar durante las partidas.
+
+### Tareas
+
+- [x] Crear el módulo de simulación de dados.
+- [ ] Implementar los diferentes tipos de dados.
+- [ ] Permitir seleccionar la cantidad de dados.
+- [ ] Implementar el cálculo de resultados.
+- [ ] Mostrar los resultados en pantalla.
+- [ ] Incorporar un historial de tiradas.
+
+### Resultado esperado
+
+Los jugadores pueden realizar tiradas de dados y consultar sus resultados.
+
+### Criterios de finalización
+
+- [ ] Se pueden lanzar diferentes tipos de dados.
+- [ ] Se puede seleccionar la cantidad.
+- [ ] Los resultados están dentro de los rangos correspondientes.
+- [ ] El resultado se muestra inmediatamente.
+- [ ] El historial conserva las tiradas realizadas durante la sesión.
+
 ## Notas de verificación
+
+**Implementación del Sprint 4 — módulo de simulación de dados (2026-12-03):**
+
+- `DiceRoll` representa una tirada inmutable y valida caras/resultados; `DiceRoller` define el servicio y `SecureDiceRoller` genera resultados limitados al rango válido y limita la cantidad para evitar tiradas excesivas.
+- Skills aplicadas: SOLID (servicio detrás de una abstracción), Clean Code (modelo y generación separados), MVC/MVVM (lógica sin dependencias de interfaz), Sistema de funcionamiento (validación en dominio y generación centralizada) y Seguimiento de tareas (tarea contrastada con modelo/servicio).
+- Verificación: compilación directa de todas las fuentes con Scala 3.8.4; `sbt compile` no llegó a las fuentes por `AccessDeniedException` al reemplazar el compiler bridge. No se ejecutaron pruebas. No se requieren recursos gráficos externos.
 
 **Implementación del Sprint 3 — importación y exportación de hojas (2026-12-03):**
 
