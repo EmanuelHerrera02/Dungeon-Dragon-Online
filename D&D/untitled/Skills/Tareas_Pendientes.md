@@ -3,7 +3,7 @@
 Registro operativo del plan de sprints. La fuente de alcance es [Plan_Sprints_Dungeon_Dragons_Online.txt](../Plan_Sprints_Dungeon_Dragons_Online.txt). Las tareas comienzan pendientes; solo se marcan `[x]` tras verificarlas contra el código con la skill [seguimiento-tareas](seguimiento-tareas/SKILL.md).
 
 Última revisión: 2026-12-03
-Resumen: Sprint 1: 7/7 tareas implementadas; Sprint 2: 7/7 tareas implementadas; Sprint 3: 8/8 tareas implementadas; Sprint 4: 1/6 tareas implementadas. `sbt compile` sigue bloqueado al reemplazar el compiler bridge; se verifica con el compilador Scala directamente.
+Resumen: Sprint 1: 7/7 tareas implementadas; Sprint 2: 7/7 tareas implementadas; Sprint 3: 8/8 tareas implementadas; Sprint 4: 2/6 tareas implementadas. `sbt compile` sigue bloqueado al reemplazar el compiler bridge; se verifica con el compilador Scala directamente.
 
 ## Sprint 1 — Estructura inicial y configuración del jugador
 
@@ -115,7 +115,7 @@ Implementar el sistema de tiradas de dados para utilizar durante las partidas.
 ### Tareas
 
 - [x] Crear el módulo de simulación de dados.
-- [ ] Implementar los diferentes tipos de dados.
+- [x] Implementar los diferentes tipos de dados.
 - [ ] Permitir seleccionar la cantidad de dados.
 - [ ] Implementar el cálculo de resultados.
 - [ ] Mostrar los resultados en pantalla.
@@ -134,6 +134,12 @@ Los jugadores pueden realizar tiradas de dados y consultar sus resultados.
 - [ ] El historial conserva las tiradas realizadas durante la sesión.
 
 ## Notas de verificación
+
+**Implementación del Sprint 4 — tipos de dados (2026-12-03):**
+
+- `DieType` define los dados estándar d4, d6, d8, d10, d12, d20 y d100 con etiqueta y número de caras. `DiceRoll` y `DiceRoller` usan el tipo en vez de un entero sin contexto, y el generador limita cada resultado a sus caras.
+- Skills aplicadas: SOLID (el tipo de dado es un modelo extensible), Clean Code (etiquetas y caras explícitas), MVC/MVVM (reglas en el dominio/servicio), Sistema de funcionamiento (selección tipada antes de generar resultados) y Seguimiento de tareas (tipos cotejados con el módulo).
+- Verificación: compilación directa de todas las fuentes con Scala 3.8.4; `sbt compile` continúa bloqueado antes de fuentes por el compiler bridge. No se ejecutaron pruebas. Sin recursos gráficos externos.
 
 **Implementación del Sprint 4 — módulo de simulación de dados (2026-12-03):**
 
