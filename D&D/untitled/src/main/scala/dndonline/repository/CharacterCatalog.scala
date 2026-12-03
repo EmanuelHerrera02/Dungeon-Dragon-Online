@@ -5,7 +5,7 @@ import scala.collection.mutable
 
 trait CharacterCatalog:
   def create(name: String, campaign: Campaign, owner: Player): Character
-  def list(campaign: Campaign): Seq[Character]
+  def list(campaign: Campaign, owner: Player): Seq[Character]
 
 final class InMemoryCharacterCatalog extends CharacterCatalog:
   private val characters = mutable.LinkedHashMap.empty[String, Character]
@@ -16,6 +16,8 @@ final class InMemoryCharacterCatalog extends CharacterCatalog:
     characters.put(character.id, character)
     character
 
-  override def list(campaign: Campaign): Seq[Character] =
-    characters.values.filter(_.campaignId == campaign.id).toSeq
+  override def list(campaign: Campaign, owner: Player): Seq[Character] =
+    characters.values
+      .filter(character => character.campaignId == campaign.id && character.ownerPlayerId == owner.id)
+      .toSeq
 

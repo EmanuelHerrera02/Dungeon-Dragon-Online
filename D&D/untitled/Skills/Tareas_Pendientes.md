@@ -3,7 +3,7 @@
 Registro operativo del plan de sprints. La fuente de alcance es [Plan_Sprints_Dungeon_Dragons_Online.txt](../Plan_Sprints_Dungeon_Dragons_Online.txt). Las tareas comienzan pendientes; solo se marcan `[x]` tras verificarlas contra el código con la skill [seguimiento-tareas](seguimiento-tareas/SKILL.md).
 
 Última revisión: 2026-12-03
-Resumen: Sprint 1: 7/7 tareas implementadas; Sprint 2: 7/7 tareas implementadas; Sprint 3: 5/8 tareas implementadas. Sigue pendiente comprobar el arranque ejecutable del proyecto por el bloqueo de compilación en el entorno.
+Resumen: Sprint 1: 7/7 tareas implementadas; Sprint 2: 7/7 tareas implementadas; Sprint 3: 6/8 tareas implementadas. Sigue pendiente comprobar el arranque ejecutable del proyecto por el bloqueo de compilación en el entorno.
 
 ## Sprint 1 — Estructura inicial y configuración del jugador
 
@@ -86,7 +86,7 @@ Desarrollar el sistema de personajes y su correspondiente hoja de personaje.
 - [x] Incorporar atributos y características correspondientes.
 - [x] Implementar los cálculos automáticos de la hoja.
 - [x] Asociar cada personaje a una campaña.
-- [ ] Permitir que un jugador tenga diferentes personajes en distintas campañas.
+- [x] Permitir que un jugador tenga diferentes personajes en distintas campañas.
 - [ ] Implementar la edición de personajes.
 - [ ] Incorporar la importación y exportación de personajes.
 
@@ -103,6 +103,12 @@ Los jugadores pueden crear personajes y administrar sus características dentro 
 - [ ] Se pueden exportar e importar hojas de personaje según las reglas de la campaña.
 
 ## Notas de verificación
+
+**Implementación del Sprint 3 — personajes independientes por campaña (2026-12-03):**
+
+- `CharacterCatalog.list(campaign, owner)` y sus implementaciones limitan la lista al jugador y a la campaña seleccionados. `FileCharacterCatalog` guarda cada personaje bajo el directorio de su campaña y las hojas se persisten con ambos identificadores, manteniendo el progreso de campañas distintas separado.
+- Skills aplicadas: SOLID (consulta por interfaz y persistencia por repositorio), Clean Code (filtro explícito de propietario y campaña), MVC/MVVM (la vista pide datos al catálogo), Sistema de funcionamiento (flujo por campaña y propietario) y Seguimiento de tareas (aislamiento revisado en creación, lectura y rutas).
+- Verificación: revisión estática y `git diff --check`; la compilación volvió a fallar al reemplazar el compiler bridge de Scala (`AccessDeniedException` bajo `target`). No se ejecutaron pruebas. No requiere recursos gráficos externos.
 
 **Implementación del Sprint 3 — asociación de personajes a campañas (2026-12-03):**
 

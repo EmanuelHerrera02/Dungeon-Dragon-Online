@@ -14,7 +14,7 @@ final class FileCharacterCatalog(directories: PlayerDataDirectories) extends Cha
     save(character)
     character
 
-  override def list(campaign: Campaign): Seq[Character] =
+  override def list(campaign: Campaign, owner: Player): Seq[Character] =
     val characterDirectory = directoryFor(campaign)
     if !Files.isDirectory(characterDirectory) then Seq.empty
     else
@@ -22,7 +22,7 @@ final class FileCharacterCatalog(directories: PlayerDataDirectories) extends Cha
         paths.iterator().asScala
           .filter(Files.isRegularFile(_))
           .flatMap(readCharacter)
-          .filter(_.campaignId == campaign.id)
+          .filter(character => character.campaignId == campaign.id && character.ownerPlayerId == owner.id)
           .toVector
           .sortBy(_.name.toLowerCase)
       }

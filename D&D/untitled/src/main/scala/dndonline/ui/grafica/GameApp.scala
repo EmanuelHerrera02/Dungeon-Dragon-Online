@@ -61,7 +61,7 @@ final class GameApp(
           background = Assets.screenBackground(Assets.ScreenBackground.Menu),
           campaign = campaign,
           player = player,
-          characters = characterCatalog.list(campaign),
+          characters = characterCatalog.list(campaign, player),
           onCreateCharacter = name => createCharacter(name, campaign, player),
           onSelectCharacter = openCharacterSheet,
           onBack = () => screens.show("campaigns")
