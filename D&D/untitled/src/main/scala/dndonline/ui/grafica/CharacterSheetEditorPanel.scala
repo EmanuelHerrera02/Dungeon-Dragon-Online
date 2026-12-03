@@ -10,7 +10,7 @@ final class CharacterSheetEditorPanel(initialSheet: CharacterSheet) extends JPan
   private val characterClass = textField(initialSheet.characterClass)
   private val level = numberField(initialSheet.level, 1, 20)
   private val backgroundField = textField(initialSheet.background)
-  private val appearance = textField(initialSheet.appearance)
+  private val appearance = new JLabel("Editar imagen en el PDF")
   private val personality = textField(initialSheet.personality)
   private val strength = numberField(initialSheet.abilityScores.strength, 1, 30)
   private val dexterity = numberField(initialSheet.abilityScores.dexterity, 1, 30)
@@ -47,7 +47,6 @@ final class CharacterSheetEditorPanel(initialSheet: CharacterSheet) extends JPan
         characterClass = characterClass.getText.trim,
         level = numberValue(level),
         background = backgroundField.getText.trim,
-        appearance = appearance.getText.trim,
         personality = personality.getText.trim,
         abilityScores = AbilityScores(
           numberValue(strength),

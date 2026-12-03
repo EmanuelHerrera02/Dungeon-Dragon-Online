@@ -3,7 +3,7 @@
 Registro operativo del plan de sprints. La fuente de alcance es [Plan_Sprints_Dungeon_Dragons_Online.txt](../Plan_Sprints_Dungeon_Dragons_Online.txt). Las tareas comienzan pendientes; solo se marcan `[x]` tras verificarlas contra el código con la skill [seguimiento-tareas](seguimiento-tareas/SKILL.md).
 
 Última revisión: 2026-12-03
-Resumen: Sprint 1: 7/7 tareas implementadas; Sprint 2: 7/7 tareas implementadas; Sprint 3: 8/8 tareas implementadas; Sprint 4: 6/6 tareas implementadas. `sbt compile` sigue bloqueado al reemplazar el compiler bridge; se verifica con el compilador Scala directamente.
+Resumen: Sprint 1: 7/7 tareas implementadas; Sprint 2: 7/7 tareas implementadas; Sprint 3: 8/8 tareas implementadas; Sprint 4: 6/6 tareas implementadas. La compilación directa con Scala 3.8.4 pasa; `sbt compile` sigue bloqueado al reemplazar el compiler bridge.
 
 ## Sprint 1 — Estructura inicial y configuración del jugador
 
@@ -171,11 +171,12 @@ Los jugadores pueden realizar tiradas de dados y consultar sus resultados.
 - Skills aplicadas: SOLID (servicio detrás de una abstracción), Clean Code (modelo y generación separados), MVC/MVVM (lógica sin dependencias de interfaz), Sistema de funcionamiento (validación en dominio y generación centralizada) y Seguimiento de tareas (tarea contrastada con modelo/servicio).
 - Verificación: compilación directa de todas las fuentes con Scala 3.8.4; `sbt compile` no llegó a las fuentes por `AccessDeniedException` al reemplazar el compiler bridge. No se ejecutaron pruebas. No se requieren recursos gráficos externos.
 
-**Implementación del Sprint 3 — importación y exportación de hojas (2026-12-03):**
+**Adaptación de hojas al PDF editable del proyecto (2026-12-03):**
 
-- `CharacterSheetCodec` define el formato versionado `.ddsheet`; `CharacterSheetTransfer` importa y exporta archivos. La vista ofrece ambas acciones y `GameApp` gestiona los errores. Al importar se conservan el personaje y la campaña activos, y los datos pasan por las mismas invariantes del modelo antes de persistir.
-- Skills aplicadas: SOLID (transferencia separada de almacenamiento local y UI), Clean Code (codec centraliza la estructura para evitar duplicación), MVC/MVVM (la vista delega operaciones), Sistema de funcionamiento (selector de archivos → codec → validación → almacenamiento) y Seguimiento de tareas (tarea y criterio de formato contrastados).
-- Verificación: `git diff --check` y revisión estática; `sbt --batch compile` no alcanzó la compilación porque sbt recibió `AccessDeniedException` al reemplazar `scala3-sbt-bridge-3.8.4.jar` bajo `target`. No se ejecutaron pruebas. No requiere recursos gráficos externos.
+- `FileCharacterSheetStore` crea una copia PDF por personaje en la carpeta de su campaña, rellena los campos de nombre del personaje/jugador y mantiene la copia como fuente de los campos editables del modelo. La ficha permite abrir y recargar el PDF, y la importación/exportación ahora intercambia PDFs AcroForm sin aplanarlos.
+- `CharacterSheetTransfer` usa PDFBox y valida los campos requeridos y la relación entre el árbol AcroForm y sus widgets antes de cambiar la copia; la plantilla inspeccionada contiene 338 campos/widgets vinculados en tres páginas.
+- Skills aplicadas: SOLID (almacenamiento, transferencia y UI separados), Clean Code (mapeo PDF centralizado), MVC/MVVM (vistas delegan a repositorio/transferencia), Sistema de funcionamiento (copiar → rellenar → editar/recargar/importar/exportar) y Seguimiento de tareas (persistencia vinculada al identificador de personaje/campaña).
+- Verificación: compilación directa de todas las fuentes Scala 3.8.4 con PDFBox y `git diff --check`; `sbt compile` no alcanzó las fuentes por `AccessDeniedException` al reemplazar el compiler bridge. No se ejecutaron pruebas. La plantilla fuente permanece sin modificaciones.
 
 **Implementación del Sprint 3 — edición de personajes (2026-12-03):**
 

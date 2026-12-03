@@ -12,8 +12,11 @@ final class CharacterSheetPanel(
     character: Character,
     initialSheet: CharacterSheet,
     onSaveSheet: CharacterSheet => Either[String, Unit],
+    onOpenPdf: () => Either[String, Unit],
+    onReloadPdf: () => Either[String, CharacterSheet],
     onExportSheet: Path => Either[String, Unit],
     onImportSheet: Path => Either[String, CharacterSheet],
+    pdfAvailable: Boolean,
     onBack: () => Unit
 ) extends JPanel(new BorderLayout(0, 20)):
   setOpaque(false)
@@ -31,14 +34,24 @@ final class CharacterSheetPanel(
   private val editButton = ButtonStyler.create("Editar hoja", true, 200, 54, 17f)
   editButton.addActionListener(_ => editSheet())
   private val exportButton = ButtonStyler.create("Exportar", true, 170, 54, 17f)
+  exportButton.setEnabled(pdfAvailable)
   exportButton.addActionListener(_ => exportSheet())
   private val importButton = ButtonStyler.create("Importar", true, 170, 54, 17f)
+  importButton.setEnabled(pdfAvailable)
   importButton.addActionListener(_ => importSheet())
+  private val openPdfButton = ButtonStyler.create("Abrir PDF", true, 170, 54, 17f)
+  openPdfButton.setEnabled(pdfAvailable)
+  openPdfButton.addActionListener(_ => openPdf())
+  private val reloadPdfButton = ButtonStyler.create("Recargar PDF", true, 180, 54, 17f)
+  reloadPdfButton.setEnabled(pdfAvailable)
+  reloadPdfButton.addActionListener(_ => reloadPdf())
   private val backButton = ButtonStyler.create("Volver a personajes", true, 230, 54, 17f)
   backButton.addActionListener(_ => onBack())
   private val footer = new JPanel()
   footer.setOpaque(false)
   footer.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 20, 24, 20))
+  footer.add(openPdfButton)
+  footer.add(reloadPdfButton)
   footer.add(importButton)
   footer.add(exportButton)
   footer.add(editButton)
@@ -54,7 +67,7 @@ final class CharacterSheetPanel(
     addSection("Clase", currentSheet.characterClass)
     addSection("Nivel", currentSheet.level.toString)
     addSection("Trasfondo", currentSheet.background)
-    addSection("Apariencia", currentSheet.appearance)
+    addSection("Apariencia", if currentSheet.appearance.nonEmpty then currentSheet.appearance else "Imagen editable en el PDF")
     addSection("Personalidad", currentSheet.personality)
     addAbility("Fuerza", currentSheet.abilityScores.strength)
     addAbility("Destreza", currentSheet.abilityScores.dexterity)
@@ -95,18 +108,18 @@ final class CharacterSheetPanel(
 
   private def exportSheet(): Unit =
     val chooser = sheetFileChooser()
-    chooser.setDialogTitle("Exportar hoja de personaje")
-    chooser.setSelectedFile(new java.io.File(s"${character.name}.ddsheet"))
+    chooser.setDialogTitle("Exportar hoja PDF")
+    chooser.setSelectedFile(new java.io.File(s"${character.name}.pdf"))
     if chooser.showSaveDialog(this) == JFileChooser.APPROVE_OPTION then
       val selectedPath = chooser.getSelectedFile.toPath
-      val target = if selectedPath.toString.toLowerCase.endsWith(".ddsheet") then selectedPath else Path.of(s"${selectedPath}.ddsheet")
+      val target = if selectedPath.toString.toLowerCase.endsWith(".pdf") then selectedPath else Path.of(s"${selectedPath}.pdf")
       onExportSheet(target) match
         case Left(message) => showError(message)
         case Right(_) => javax.swing.JOptionPane.showMessageDialog(this, "Hoja exportada correctamente.")
 
   private def importSheet(): Unit =
     val chooser = sheetFileChooser()
-    chooser.setDialogTitle("Importar hoja de personaje")
+    chooser.setDialogTitle("Importar hoja PDF")
     if chooser.showOpenDialog(this) == JFileChooser.APPROVE_OPTION then
       onImportSheet(chooser.getSelectedFile.toPath) match
         case Left(message) => showError(message)
@@ -118,9 +131,21 @@ final class CharacterSheetPanel(
               renderDetails()
               javax.swing.JOptionPane.showMessageDialog(this, "Hoja importada correctamente.")
 
+  private def openPdf(): Unit =
+    onOpenPdf() match
+      case Left(message) => showError(message)
+      case Right(_) => ()
+
+  private def reloadPdf(): Unit =
+    onReloadPdf() match
+      case Left(message) => showError(message)
+      case Right(reloadedSheet) =>
+        currentSheet = reloadedSheet
+        renderDetails()
+
   private def sheetFileChooser(): JFileChooser =
     val chooser = new JFileChooser()
-    chooser.setFileFilter(new FileNameExtensionFilter("Hoja de personaje (*.ddsheet)", "ddsheet"))
+    chooser.setFileFilter(new FileNameExtensionFilter("Hoja de personaje PDF (*.pdf)", "pdf"))
     chooser
 
   private def addSection(label: String, value: String): Unit =

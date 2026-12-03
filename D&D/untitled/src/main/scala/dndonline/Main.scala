@@ -16,13 +16,15 @@ object Main:
           directories.prepare()
           val profileStore = new LocalPlayerProfileStore(directories)
           val campaignCatalog = new FileCampaignCatalog(directories)
+          val characterSheetStore = new FileCharacterSheetStore(directories)
           val initialProfile = profileStore.load()
           GameApp(
             initialPlayer = initialProfile.map(Player.fromProfile),
             onPlayerConfigured = name => savePlayer(name, profileStore),
             campaignCatalog = campaignCatalog,
             characterCatalog = new FileCharacterCatalog(directories),
-            characterSheetStore = new FileCharacterSheetStore(directories)
+            characterSheetStore = characterSheetStore,
+            characterSheetDocuments = Some(characterSheetStore)
           ).show()
         catch
           case NonFatal(error) =>
