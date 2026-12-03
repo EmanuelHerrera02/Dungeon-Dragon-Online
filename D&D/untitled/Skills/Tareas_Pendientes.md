@@ -2,8 +2,8 @@
 
 Registro operativo del plan de sprints. La fuente de alcance es [Plan_Sprints_Dungeon_Dragons_Online.txt](../Plan_Sprints_Dungeon_Dragons_Online.txt). Las tareas comienzan pendientes; solo se marcan `[x]` tras verificarlas contra el código con la skill [seguimiento-tareas](seguimiento-tareas/SKILL.md).
 
-Última revisión: 2026-12-02
-Resumen: Sprint 1: 7/7 tareas implementadas; Sprint 2: 7/7 tareas implementadas. Sigue pendiente comprobar el arranque ejecutable del proyecto por el bloqueo de compilación en el entorno.
+Última revisión: 2026-12-03
+Resumen: Sprint 1: 7/7 tareas implementadas; Sprint 2: 7/7 tareas implementadas; Sprint 3: 1/8 tareas implementadas. Sigue pendiente comprobar el arranque ejecutable del proyecto por el bloqueo de compilación en el entorno.
 
 ## Sprint 1 — Estructura inicial y configuración del jugador
 
@@ -69,7 +69,47 @@ Un jugador puede crear campañas, visualizarlas y seleccionar una para ingresar.
 - [x] Las campañas mantienen sus propios datos.
 - [x] Se puede seleccionar una campaña existente.
 
+## Sprint 3 — Gestión de personajes y hojas de personaje
+
+**Prioridad:** Crítica
+
+**Duración estimada:** 2 semanas
+
+### Objetivo
+
+Desarrollar el sistema de personajes y su correspondiente hoja de personaje.
+
+### Tareas
+
+- [x] Implementar la creación de personajes.
+- [ ] Diseñar la estructura de la hoja de personaje.
+- [ ] Incorporar atributos y características correspondientes.
+- [ ] Implementar los cálculos automáticos de la hoja.
+- [ ] Asociar cada personaje a una campaña.
+- [ ] Permitir que un jugador tenga diferentes personajes en distintas campañas.
+- [ ] Implementar la edición de personajes.
+- [ ] Incorporar la importación y exportación de personajes.
+
+### Resultado esperado
+
+Los jugadores pueden crear personajes y administrar sus características dentro de cada campaña, además de importar y exportar hojas.
+
+### Criterios de finalización
+
+- [ ] Se pueden crear y modificar personajes.
+- [ ] Cada personaje pertenece a una campaña específica.
+- [ ] Los cálculos automáticos funcionan.
+- [ ] Los personajes de campañas distintas mantienen su progreso independiente.
+- [ ] Se pueden exportar e importar hojas de personaje según las reglas de la campaña.
+
 ## Notas de verificación
+
+**Implementación del Sprint 3 — creación de personajes (2026-12-03):**
+
+- `CharacterCatalog` define la creación y consulta; `FileCharacterCatalog` guarda cada ficha bajo `campaigns/<id>/characters/`. `CharacterListPanel` permite crear y listar personajes de la campaña seleccionada, y `GameApp` conecta la vista al catálogo persistente.
+- Se mantiene la asociación al crear: el modelo guarda `campaignId` y `ownerPlayerId`, y el catálogo exige que el jugador pertenezca a la campaña. La revisión de la tarea específica de asociación se realizará cuando corresponda en el orden del Sprint.
+- Skills aplicadas: SOLID (catálogo abstracto y persistencia desacoplada), Clean Code (operaciones enfocadas y nombres de dominio), MVC/MVVM (Swing presenta y delega en catálogo/controlador de aplicación), Sistema de funcionamiento (flujo campañas → personajes y persistencia por campaña) y Seguimiento de tareas (tarea contrastada con modelo, repositorio y flujo de interfaz).
+- Verificación: `sbt --batch compile` completó correctamente; no se ejecutaron pruebas. No se requieren recursos gráficos externos para esta tarea; registrado en `recursos-pendientes.md`.
 
 **Implementación del Sprint 2 — entidades principales (2026-12-02):**
 

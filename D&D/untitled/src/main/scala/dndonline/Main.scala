@@ -3,7 +3,7 @@ package dndonline
 import javax.swing.SwingUtilities
 import javax.swing.JOptionPane
 import dndonline.model.{Player, PlayerDataDirectories, PlayerProfile}
-import dndonline.repository.{FileCampaignCatalog, LocalPlayerProfileStore}
+import dndonline.repository.{FileCampaignCatalog, FileCharacterCatalog, LocalPlayerProfileStore}
 import dndonline.ui.grafica.GameApp
 import scala.util.control.NonFatal
 
@@ -20,7 +20,8 @@ object Main:
           GameApp(
             initialPlayer = initialProfile.map(Player.fromProfile),
             onPlayerConfigured = name => savePlayer(name, profileStore),
-            campaignCatalog = campaignCatalog
+            campaignCatalog = campaignCatalog,
+            characterCatalog = new FileCharacterCatalog(directories)
           ).show()
         catch
           case NonFatal(error) =>

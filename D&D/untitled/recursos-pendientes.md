@@ -1,0 +1,9 @@
+# Recursos gráficos pendientes
+
+Registro de recursos visuales externos necesarios para el Sprint 3.
+
+| Sprint / tarea | Recurso | Estado | Observaciones |
+| --- | --- | --- | --- |
+| Sprint 3, tarea 1 — creación de personajes | Ninguno requerido | No aplica | La pantalla de creación utiliza componentes Swing y fondos ya incluidos en la aplicación. No requiere ilustraciones, iconos ni archivos gráficos nuevos. |
+
+Las pantallas y controles construidos con Swing no se consideran recursos gráficos externos. Se agregará una entrada cuando una tarea requiera una ilustración, icono, textura u otro archivo visual que no esté disponible en el proyecto.

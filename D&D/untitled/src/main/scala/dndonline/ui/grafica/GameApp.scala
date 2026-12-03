@@ -2,8 +2,8 @@ package dndonline.ui.grafica
 
 import java.awt.Dimension
 import javax.swing.{JFrame, WindowConstants}
-import dndonline.model.{Player, PlayerProfile}
-import dndonline.repository.{CampaignCatalog, InMemoryCampaignCatalog}
+import dndonline.model.{Campaign, Player, PlayerProfile}
+import dndonline.repository.{CampaignCatalog, CharacterCatalog, InMemoryCampaignCatalog, InMemoryCharacterCatalog}
 import scala.util.control.NonFatal
 
 final class GameApp(
@@ -11,7 +11,8 @@ final class GameApp(
     factory: ScreenFactory,
     initialPlayer: Option[Player] = None,
     onPlayerConfigured: String => Either[String, Player] = name => Right(Player.fromProfile(PlayerProfile(name))),
-    campaignCatalog: CampaignCatalog = new InMemoryCampaignCatalog
+    campaignCatalog: CampaignCatalog = new InMemoryCampaignCatalog,
+    characterCatalog: CharacterCatalog = new InMemoryCharacterCatalog
 ):
   private val frame = new JFrame("D&D Online")
   private val controller: AppController = DefaultAppController(frame, screens)
@@ -39,7 +40,7 @@ final class GameApp(
   private val campaignListScreen = factory.createCampaignListScreen(
     campaigns = campaignCatalog.list(),
     onCreateCampaign = createCampaign,
-    onSelectCampaign = campaign => controller.selectCampaign(campaign),
+    onSelectCampaign = openCharacterList,
     onBack = () => controller.start()
   )
 
@@ -49,6 +50,28 @@ final class GameApp(
       catch
         case NonFatal(error) => Left(Option(error.getMessage).getOrElse("No se pudo guardar la campaña."))
     }
+
+  private def openCharacterList(campaign: Campaign): Unit =
+    currentPlayer match
+      case None =>
+        javax.swing.JOptionPane.showMessageDialog(frame, "No se encontró el perfil del jugador.", "Error", javax.swing.JOptionPane.ERROR_MESSAGE)
+      case Some(player) =>
+        val characterScreen = ScreenView(new CharacterListPanel(
+          background = Assets.screenBackground(Assets.ScreenBackground.Menu),
+          campaign = campaign,
+          player = player,
+          characters = characterCatalog.list(campaign),
+          onCreateCharacter = name => createCharacter(name, campaign, player),
+          onBack = () => screens.show("campaigns")
+        ))
+        screens.register("characters", characterScreen)
+        frame.setTitle(s"D&D Online — ${campaign.name}")
+        screens.show("characters")
+
+  private def createCharacter(name: String, campaign: Campaign, player: Player): Either[String, dndonline.model.Character] =
+    try Right(characterCatalog.create(name, campaign, player))
+    catch
+      case NonFatal(error) => Left(Option(error.getMessage).getOrElse("No se pudo guardar el personaje."))
 
   def show(): Unit =
     frame.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE)
@@ -70,6 +93,7 @@ object GameApp:
   def apply(
       initialPlayer: Option[Player] = None,
       onPlayerConfigured: String => Either[String, Player] = name => Right(Player.fromProfile(PlayerProfile(name))),
-      campaignCatalog: CampaignCatalog = new InMemoryCampaignCatalog
+      campaignCatalog: CampaignCatalog = new InMemoryCampaignCatalog,
+      characterCatalog: CharacterCatalog = new InMemoryCharacterCatalog
   ): GameApp =
-    new GameApp(new ScreenManager, ScreenFactory.default, initialPlayer, onPlayerConfigured, campaignCatalog)
+    new GameApp(new ScreenManager, ScreenFactory.default, initialPlayer, onPlayerConfigured, campaignCatalog, characterCatalog)
