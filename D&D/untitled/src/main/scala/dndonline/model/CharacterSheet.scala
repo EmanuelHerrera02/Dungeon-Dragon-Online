@@ -14,6 +14,10 @@ final case class AbilityScores(
 object AbilityScores:
   val average: AbilityScores = AbilityScores(10, 10, 10, 10, 10, 10)
 
+  def modifier(score: Int): Int =
+    require(score >= 1 && score <= 30, "El atributo debe estar entre 1 y 30")
+    Math.floorDiv(score - 10, 2)
+
 final case class CharacterSheet(
     characterId: String,
     campaignId: String,
@@ -37,6 +41,15 @@ final case class CharacterSheet(
   require(currentHitPoints <= maximumHitPoints, "Los puntos de golpe actuales no pueden superar el máximo")
   require(armorClass >= 0, "La clase de armadura no puede ser negativa")
   require(speed >= 0, "La velocidad no puede ser negativa")
+
+  def proficiencyBonus: Int =
+    math.min(6, 2 + (level - 1) / 4)
+
+  def initiativeModifier: Int =
+    AbilityScores.modifier(abilityScores.dexterity)
+
+  def passivePerception: Int =
+    10 + AbilityScores.modifier(abilityScores.wisdom)
 
 object CharacterSheet:
   def empty(character: Character): CharacterSheet =

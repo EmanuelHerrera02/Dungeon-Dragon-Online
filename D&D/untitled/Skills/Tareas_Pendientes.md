@@ -3,7 +3,7 @@
 Registro operativo del plan de sprints. La fuente de alcance es [Plan_Sprints_Dungeon_Dragons_Online.txt](../Plan_Sprints_Dungeon_Dragons_Online.txt). Las tareas comienzan pendientes; solo se marcan `[x]` tras verificarlas contra el código con la skill [seguimiento-tareas](seguimiento-tareas/SKILL.md).
 
 Última revisión: 2026-12-03
-Resumen: Sprint 1: 7/7 tareas implementadas; Sprint 2: 7/7 tareas implementadas; Sprint 3: 3/8 tareas implementadas. Sigue pendiente comprobar el arranque ejecutable del proyecto por el bloqueo de compilación en el entorno.
+Resumen: Sprint 1: 7/7 tareas implementadas; Sprint 2: 7/7 tareas implementadas; Sprint 3: 4/8 tareas implementadas. Sigue pendiente comprobar el arranque ejecutable del proyecto por el bloqueo de compilación en el entorno.
 
 ## Sprint 1 — Estructura inicial y configuración del jugador
 
@@ -84,7 +84,7 @@ Desarrollar el sistema de personajes y su correspondiente hoja de personaje.
 - [x] Implementar la creación de personajes.
 - [x] Diseñar la estructura de la hoja de personaje.
 - [x] Incorporar atributos y características correspondientes.
-- [ ] Implementar los cálculos automáticos de la hoja.
+- [x] Implementar los cálculos automáticos de la hoja.
 - [ ] Asociar cada personaje a una campaña.
 - [ ] Permitir que un jugador tenga diferentes personajes en distintas campañas.
 - [ ] Implementar la edición de personajes.
@@ -103,6 +103,12 @@ Los jugadores pueden crear personajes y administrar sus características dentro 
 - [ ] Se pueden exportar e importar hojas de personaje según las reglas de la campaña.
 
 ## Notas de verificación
+
+**Implementación del Sprint 3 — cálculos automáticos (2026-12-03):**
+
+- `AbilityScores.modifier` calcula los modificadores con redondeo hacia abajo; `CharacterSheet` deriva el bonificador por competencia según nivel, iniciativa y percepción pasiva. `CharacterSheetPanel` muestra los valores derivados junto a las puntuaciones y estadísticas.
+- Skills aplicadas: SOLID (cálculos de dominio separados de Swing), Clean Code (cálculos pequeños y puros), MVC/MVVM (la vista presenta valores derivados del modelo), Sistema de funcionamiento (resultados calculados desde los datos cargados) y Seguimiento de tareas (tarea contrastada con lógica y vista).
+- Verificación: revisión estática y `git diff --check`; no se ejecutaron pruebas. La compilación continúa sin poder verificarse por `AccessDeniedException` al reemplazar el compiler bridge bajo `target`. No se requieren recursos gráficos externos.
 
 **Implementación del Sprint 3 — atributos y características (2026-12-03):**
 

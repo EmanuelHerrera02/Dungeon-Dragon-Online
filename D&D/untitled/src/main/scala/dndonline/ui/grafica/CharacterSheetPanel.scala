@@ -26,15 +26,18 @@ final class CharacterSheetPanel(
   addSection("Trasfondo", sheet.background)
   addSection("Apariencia", sheet.appearance)
   addSection("Personalidad", sheet.personality)
-  addSection("Fuerza", sheet.abilityScores.strength.toString)
-  addSection("Destreza", sheet.abilityScores.dexterity.toString)
-  addSection("Constitución", sheet.abilityScores.constitution.toString)
-  addSection("Inteligencia", sheet.abilityScores.intelligence.toString)
-  addSection("Sabiduría", sheet.abilityScores.wisdom.toString)
-  addSection("Carisma", sheet.abilityScores.charisma.toString)
+  addAbility("Fuerza", sheet.abilityScores.strength)
+  addAbility("Destreza", sheet.abilityScores.dexterity)
+  addAbility("Constitución", sheet.abilityScores.constitution)
+  addAbility("Inteligencia", sheet.abilityScores.intelligence)
+  addAbility("Sabiduría", sheet.abilityScores.wisdom)
+  addAbility("Carisma", sheet.abilityScores.charisma)
   addSection("Puntos de golpe", s"${sheet.currentHitPoints} / ${sheet.maximumHitPoints}")
   addSection("Clase de armadura", sheet.armorClass.toString)
   addSection("Velocidad", s"${sheet.speed} pies")
+  addSection("Bonificador por competencia", s"+${sheet.proficiencyBonus}")
+  addSection("Iniciativa", signed(sheet.initiativeModifier))
+  addSection("Percepción pasiva", sheet.passivePerception.toString)
 
   private val backButton = ButtonStyler.create("Volver a personajes", true, 230, 54, 17f)
   backButton.addActionListener(_ => onBack())
@@ -56,6 +59,12 @@ final class CharacterSheetPanel(
     content.setFont(content.getFont.deriveFont(Font.PLAIN, 17f))
     details.add(heading)
     details.add(content)
+
+  private def addAbility(label: String, score: Int): Unit =
+    addSection(label, s"$score (${signed(dndonline.model.AbilityScores.modifier(score))})")
+
+  private def signed(value: Int): String =
+    if value >= 0 then s"+$value" else value.toString
 
   override protected def paintComponent(graphics: Graphics): Unit =
     super.paintComponent(graphics)
